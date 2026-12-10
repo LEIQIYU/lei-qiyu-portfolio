@@ -1,0 +1,260 @@
+/* =========================================================
+   LEI QIYU · Portfolio — base.css
+   变量 / 重置 / 排版 / 页面骨架 / 窗口框
+   兼容基线：微信内置浏览器（X5 / Chromium 57 级）
+   → 不用 flex gap、不用 :has()、不用 inset、不用 :is()
+   → clamp()、aspect-ratio、backdrop-filter 作为渐进增强
+   ========================================================= */
+
+:root {
+  --window-chrome-h: 110px;
+  --frame-max-w: 1240px;
+  --frame-radius: 14px;
+
+  --bg-soft: #f5f5f7;
+  --bg-paper: #ffffff;
+  --ink: #1d1d1f;
+  --ink-soft: #4a4a4f;
+  --ink-mute: #8a8a8e;
+  --line: #e9e9ee;
+
+  --accent: #ff5e5b;
+  --accent-2: #ffb84d;
+  --accent-3: #2ecc71;
+  --accent-4: #4a8bff;
+  --accent-5: #b49bf0;
+
+  --font-sans: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "Noto Serif SC",
+    "Apple SD Gothic Neo", "Malgun Gothic", serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-soft);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 原生锚点滚动：不劫持滚轮 */
+  scroll-behavior: smooth;
+}
+
+/* 锚点落点留白 */
+section[id] { scroll-margin-top: 24px; }
+
+body {
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   PAGE / WINDOW FRAME
+   ========================================================= */
+.page {
+  min-height: 100vh;
+  padding: 60px 24px 80px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.window-frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-max-w);
+  background-color: var(--bg-paper);
+  border-radius: var(--frame-radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 14px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+}
+
+.window-chrome {
+  position: relative;
+  height: var(--window-chrome-h);
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  background: #ffffff;
+}
+
+.window-dots {
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  transform: translateY(calc(-50% - 18px));
+  display: inline-flex;
+}
+
+.dot {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.dot-red { background: #ff5f57; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.window-back,
+.window-menu,
+.window-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(calc(-50% - 18px));
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.window-back { left: 50%; transform: translate(-50%, calc(-50% - 18px)); font-size: 18px; }
+.window-menu { right: 22px; font-size: 18px; }
+.window-next { right: 22px; top: 50%; transform: translateY(calc(-50% + 22px)); font-size: 14px; }
+
+.window-back:hover,
+.window-next:hover { background: rgba(0, 0, 0, 0.05); }
+
+/* ≡ 只是窗口装饰，不做成可点控件（避免假按钮） */
+.window-menu { cursor: default; }
+
+/* 语言切换（与 Next 同槽位） */
+.window-lang {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  transform: translateY(calc(-50% + 22px));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.window-lang:hover { background: rgba(0, 0, 0, 0.05); color: var(--ink); }
+
+.window-content {
+  flex: 1;
+  padding: 48px 56px 72px;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+.page-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.page-title {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 36px;
+}
+
+@supports (font-size: clamp(1px, 1vw, 2px)) {
+  .page-title {
+    font-size: clamp(32px, 4.4vw, 52px);
+  }
+}
+
+.section-lead {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  max-width: 760px;
+  margin: -18px 0 44px;
+}
+
+.muted { color: var(--ink-mute); }
+.serif { font-family: var(--font-serif); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  :root { --window-chrome-h: 64px; }
+  .page { padding: 24px 12px 40px; }
+  .window-content { padding: 32px 24px 56px; }
+  .window-dots { left: 14px; }
+  .dot { width: 11px; height: 11px; margin-right: 6px; }
+  .window-menu { right: 14px; }
+  .window-next { right: 14px; }
+}
+
+@media (max-width: 560px) {
+  .window-content { padding: 24px 16px 40px; }
+  .page-title { font-size: 30px; }
+}
+
+/* 尊重系统减少动效设置 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

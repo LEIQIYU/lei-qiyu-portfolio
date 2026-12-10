@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LEI QIYU · 포트폴리오</title>
+  <meta name="description" content="LEI QIYU — 콘텐츠 크리에이터 · 편집 · 포토그래퍼. 영상 기획과 제작, SNS 플랫폼 운영, 공연 및 행사 기획. 서울 거주, 한국어·영어·중국어 3개 국어 가능." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+SC:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- ============ 1. 표지 ============ -->
+  <section id="cover" class="page cover-page" aria-label="커버">
+    <div class="cover-wrap">
+      <div class="window-frame cover-frame">
+        <div class="window-chrome">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+          </div>
+          <span class="cover-titlebar" aria-label="LEI QIYU Portfolio">
+            <span class="cover-title-mark">LEI QIYU</span>
+            <span class="cover-title-sep" aria-hidden="true"></span>
+            <span class="cover-title-sub">Portfolio</span>
+          </span>
+          <a href="index.html" class="window-lang" data-lang-switch>中文</a>
+        </div>
+
+        <div class="cover-stage">
+          <video class="cover-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/video/cover.mp4" type="video/mp4" />
+          </video>
+          <canvas class="cover-particles" id="coverParticles" aria-hidden="true"></canvas>
+          <nav class="cover-folders" id="coverFolders" aria-label="작품 입구"></nav>
+        </div>
+      </div>
+
+      <div class="cover-hero" id="coverHero"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ABOUT ME ============ -->
+  <section id="about" class="page" aria-label="소개">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#cover" class="window-back" aria-label="커버로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#index" class="window-next" aria-label="다음: 작품 카탈로그">Next ›</a>
+      </div>
+      <div class="window-content about-content" id="aboutContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PORTFOLIO INDEX ============ -->
+  <section id="index" class="page index-page" aria-label="작품 카탈로그">
+    <div class="window-frame">
+      <div class="window-chrome index-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <span class="index-chrome-title">PORTFOLIO INDEX</span>
+        <nav class="index-anchors" id="indexAnchors" aria-label="카탈로그 바로가기"></nav>
+      </div>
+      <div class="window-content index-content" id="indexContent"></div>
+      <a href="#contents" class="index-round" aria-label="다음: CONTENTS">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 4. CONTENTS ============ -->
+  <section id="contents" class="page hub-page" aria-label="콘텐츠 인덱스">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#index" class="window-back" aria-label="작품 카탈로그로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#channel1" class="window-next" aria-label="다음: CHANNEL 01">Next ›</a>
+      </div>
+      <div class="window-content hub-content" id="contentsContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. CHANNEL 01 ============ -->
+  <section id="channel1" class="page" aria-label="CHANNEL 01 콘텐츠 매트릭스">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#contents" class="window-back" aria-label="CONTENTS로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#event" class="window-next" aria-label="다음: EVENT">Next ›</a>
+      </div>
+      <div class="window-content channel1-content" id="channel1Content"></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CHANNEL 02 ============ -->
+  <section id="channel2" class="page" aria-label="CHANNEL 02 프로젝트">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#contents" class="window-back" aria-label="CONTENTS로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#event" class="window-next" aria-label="다음: EVENT">Next ›</a>
+      </div>
+      <div class="window-content project-content" id="channel2Content"></div>
+    </div>
+  </section>
+
+  <!-- ============ 7. EVENT ============ -->
+  <section id="event" class="page hub-page" aria-label="행사 인덱스">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#index" class="window-back" aria-label="작품 카탈로그로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#concert" class="window-next" aria-label="다음: CONCERT">Next ›</a>
+      </div>
+      <div class="window-content hub-content" id="eventContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 8. CONCERT ============ -->
+  <section id="concert" class="page" aria-label="공연 프로젝트">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#event" class="window-back" aria-label="EVENT로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#film" class="window-next" aria-label="다음: FILM">Next ›</a>
+      </div>
+      <div class="window-content project-content" id="concertContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 9. FILM ============ -->
+  <section id="film" class="page" aria-label="단편영화 프로젝트">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#index" class="window-back" aria-label="작품 카탈로그로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#photo" class="window-next" aria-label="다음: PHOTO">Next ›</a>
+      </div>
+      <div class="window-content project-content" id="filmContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 10. PHOTO ============ -->
+  <section id="photo" class="page" aria-label="포토북">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#index" class="window-back" aria-label="작품 카탈로그로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#skill" class="window-next" aria-label="다음: MY SKILL">Next ›</a>
+      </div>
+      <div class="window-content photo-content" id="photoContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 11. MY SKILL ============ -->
+  <section id="skill" class="page" aria-label="역량 소개">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#index" class="window-back" aria-label="작품 카탈로그로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="#contact" class="window-next" aria-label="다음: CONTACT ME">Next ›</a>
+      </div>
+      <div class="window-content skill-content" id="skillContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 12. CONTACT ME ============ -->
+  <section id="contact" class="page contact-page" aria-label="연락처">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+        </div>
+        <a href="#index" class="window-back" aria-label="작품 카탈로그로 돌아가기">‹</a>
+        <span class="window-menu" aria-hidden="true">≡</span>
+        <a href="index.html" class="window-lang" data-lang-switch>中文</a>
+      </div>
+      <div class="window-content contact-content" id="contactContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ 포토 라이트박스 ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="사진 보기">
+    <button class="lightbox-close" type="button" aria-label="닫기">×</button>
+    <button class="lightbox-prev" type="button" aria-label="이전 사진">‹</button>
+    <button class="lightbox-next" type="button" aria-label="다음 사진">›</button>
+    <figure class="lightbox-stage">
+      <img class="lightbox-img" alt="" />
+      <figcaption class="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- 콘텐츠 → 컴포넌트 → 동작 -->
+  <script src="data/content.ko.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
