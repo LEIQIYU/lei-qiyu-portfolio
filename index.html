@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEI QIYU · Portfolio</title>
-  <meta name="description" content="LEI QIYU — Content creator · Editor · Photographer based in Seoul, Korea." />
+  <meta name="description" content="LEI QIYU — Content creator · Editor · Photographer. Video planning, SNS operation, performance & event planning. Based in Seoul, Korea." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=Nanum+Myeongjo:wght@400;700;800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+SC:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
@@ -38,23 +38,27 @@
           <source src="assets/cover.mp4" type="video/mp4" />
         </video>
 
-        <!-- 4 folders positioned to match the MOV layout (red about me, green project, blue photo, orange channel) -->
+        <!-- 5 folders = top-level information architecture -->
         <nav class="folders" aria-label="Sections">
           <a href="#about" class="folder folder-about" data-target="about" aria-label="About me">
             <span class="folder-icon folder-icon-red"></span>
-            <span class="folder-name">about me</span>
+            <span class="folder-name">ABOUT ME</span>
           </a>
-          <a href="#channel" class="folder folder-channel" data-target="channel" aria-label="My channel">
-            <span class="folder-icon folder-icon-orange"></span>
-            <span class="folder-name">channel</span>
-          </a>
-          <a href="#photo" class="folder folder-photo" data-target="photo" aria-label="Photo by me">
-            <span class="folder-icon folder-icon-blue"></span>
-            <span class="folder-name">photo</span>
-          </a>
-          <a href="#project" class="folder folder-project" data-target="project" aria-label="My project">
+          <a href="#contents" class="folder folder-contents" data-target="contents" aria-label="Contents">
             <span class="folder-icon folder-icon-green"></span>
-            <span class="folder-name">project</span>
+            <span class="folder-name">CONTENTS</span>
+          </a>
+          <a href="#event" class="folder folder-event" data-target="event" aria-label="Event">
+            <span class="folder-icon folder-icon-orange"></span>
+            <span class="folder-name">EVENT</span>
+          </a>
+          <a href="#film" class="folder folder-film" data-target="film" aria-label="Film">
+            <span class="folder-icon folder-icon-blue"></span>
+            <span class="folder-name">FILM</span>
+          </a>
+          <a href="#photo" class="folder folder-photo" data-target="photo" aria-label="Photo">
+            <span class="folder-icon folder-icon-purple"></span>
+            <span class="folder-name">PHOTO</span>
           </a>
         </nav>
       </div>
@@ -72,16 +76,16 @@
         </div>
         <a href="#cover" class="window-back" aria-label="Back">‹</a>
         <button class="window-menu" aria-label="Menu">≡</button>
-        <a href="#channel" class="window-next">Next ›</a>
+        <a href="#index" class="window-next">Next ›</a>
       </div>
 
       <div class="window-content about-content">
-        <!-- (page eyebrow removed per request) -->
         <h1 class="page-title">ABOUT ME</h1>
 
         <div class="lang-toggle" role="tablist" aria-label="Language toggle">
           <button type="button" class="lang-btn is-active" data-lang="en" role="tab" aria-selected="true">EN</button>
           <button type="button" class="lang-btn" data-lang="ko" role="tab" aria-selected="false" aria-label="한국어">한국어</button>
+          <button type="button" class="lang-btn" data-lang="zh" role="tab" aria-selected="false" aria-label="中文">中文</button>
         </div>
 
         <div class="about-grid">
@@ -90,26 +94,120 @@
           </figure>
 
           <div class="about-text">
-            <p class="about-bio about-bio-en">
-              Hey! My name is <strong>LEI QIYU</strong>. I am a passionate content
-              creator and multimedia designer currently based in Seoul, South
-              Korea. I specialize in video production, editing, and cross-platform
-              content strategy, with a strong foundation in design tools including
-              After Effects, Photoshop, Premiere Pro. My multilingual proficiency
-              (Chinese, Korean, English) allows me to bridge cultures and engage
-              diverse audiences effectively.
-            </p>
-            <p class="about-bio about-bio-ko" lang="ko" hidden>
-              안녕하세요! 저는 현재 서울에서 활동하고 있는 콘텐츠 크리에이터 겸 멀티미디어 디자이너 LEI QIYU입니다. 저는 영상 제작, 편집 및 크로스 플랫폼 콘텐츠 전략 수립을 전문으로 하고 있으며,  다양한 디자인 툴을 능숙하게 다룹니다. 중국어, 한국어, 영어에 능통한 언어 역량을 바탕으로 문화적 간극을 연결하고 다양한 글로벌 시청자들과 효과적으로 소통하는 데 강점이 있습니다.
-            </p>
+            <!-- EN -->
+            <div class="about-panel" data-panel="en">
+              <p class="about-bio">
+                Hello! I'm <strong>LEI QIYU</strong>, a content creator and photographer. I specialize in video planning, production, editing, SNS platform operation, and performance &amp; event planning. I am fluent in English, Chinese and Korean. I am also proficient in editing, design tools, and AI tools including Codex and MiniMax, with Vibe Coding skills.
+              </p>
+              <a href="#index" class="about-cta">View more works →</a>
+            </div>
+
+            <!-- 한국어 -->
+            <div class="about-panel" data-panel="ko" lang="ko" hidden>
+              <p class="about-bio about-bio-ko">
+                안녕하세요! 저는 콘텐츠 크리에이터이자 포토그래퍼 <strong>LEI QIYU</strong>입니다. 영상 기획·제작·편집, SNS 플랫폼 운영, 공연 및 행사 기획 등 다양한 분야에서 활동하고 있습니다. 한국어·영어·중국어 3개 국어에 능통하며, 영상 편집·디자인·AI 도구(Vibe Coding)까지 능숙하게 활용합니다.
+              </p>
+              <a href="#index" class="about-cta about-cta-ko">더 많은 작품 보기 →</a>
+            </div>
+
+            <!-- 中文 -->
+            <div class="about-panel" data-panel="zh" lang="zh-Hans" hidden>
+              <p class="about-bio about-bio-zh">
+                你好！我是 <strong>LEI QIYU</strong>，一名内容创作者兼摄影师。我从事视频策划·制作·剪辑，社交媒体平台运营，以及演出和活动策划等多方面的工作。我具有多语言能力（中文·韩文·英文）并熟练使用设计·剪辑·AI 工具进行创作以及 Vibe Coding。
+              </p>
+              <a href="#index" class="about-cta about-cta-zh">查看更多作品 →</a>
+            </div>
+
+            <ul class="about-chips">
+              <li>기획 · Planning</li>
+              <li>촬영 · Shooting</li>
+              <li>편집 · Editing</li>
+              <li>SNS 운영</li>
+              <li>공연 기획</li>
+              <li>포스터 · Poster</li>
+              <li>AI 도구 · Vibe Coding</li>
+            </ul>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============= 3. MY CHANNEL ============= -->
-  <section id="channel" class="page" aria-label="My channel">
+  <!-- ============= 3. PORTFOLIO INDEX ============= -->
+  <section id="index" class="page index-page" aria-label="Portfolio index">
+    <div class="window-frame">
+      <div class="window-chrome index-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="index-chrome-title">PORTFOLIO INDEX</span>
+        <nav class="index-anchors" aria-label="Index anchors">
+          <a href="#about">01 ABOUT ME</a>
+          <a href="#contents">02 CONTENTS</a>
+          <a href="#event">03 EVENT</a>
+          <a href="#film">04 FILM</a>
+          <a href="#photo">05 PHOTO</a>
+        </nav>
+      </div>
+
+      <div class="window-content index-content">
+        <h1 class="index-title">
+          <span class="index-title-main">Catalog</span>
+          <span class="index-title-slash">\</span>
+          <span class="index-title-stack">
+            <span class="index-title-year">2026</span>
+            <span class="index-title-sub">Of Works</span>
+          </span>
+          <span class="index-title-slash">/</span>
+        </h1>
+        <p class="index-label">作品目录</p>
+
+        <div class="catalog">
+          <a href="#about" class="catalog-folder cat-1">
+            <span class="catalog-num">01</span>
+            <span class="catalog-name">ABOUT ME</span>
+            <span class="catalog-desc">三语自我介绍 · 能力概览</span>
+          </a>
+          <a href="#contents" class="catalog-folder cat-2">
+            <span class="catalog-num">02</span>
+            <span class="catalog-name">CONTENTS</span>
+            <span class="catalog-desc">频道与内容运营</span>
+          </a>
+          <a href="#event" class="catalog-folder cat-3">
+            <span class="catalog-num">03</span>
+            <span class="catalog-name">EVENT</span>
+            <span class="catalog-desc">演出与活动企划</span>
+          </a>
+          <a href="#film" class="catalog-folder cat-4">
+            <span class="catalog-num">04</span>
+            <span class="catalog-name">FILM</span>
+            <span class="catalog-desc">短片创作</span>
+          </a>
+          <a href="#photo" class="catalog-folder cat-5">
+            <span class="catalog-num">05</span>
+            <span class="catalog-name">PHOTO</span>
+            <span class="catalog-desc">写真合集</span>
+          </a>
+        </div>
+
+        <div class="index-footer">
+          <span>LEI QIYU · PORTFOLIO 2026</span>
+          <span class="index-pager">01 / 05</span>
+        </div>
+      </div>
+
+      <a href="#contents" class="index-round" aria-label="Next: Contents">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============= 4. CONTENTS (hub) ============= -->
+  <section id="contents" class="page hub-page" aria-label="Contents">
     <div class="window-frame">
       <div class="window-chrome">
         <div class="window-dots" aria-hidden="true">
@@ -117,69 +215,34 @@
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
         </div>
-        <a href="#about" class="window-back" aria-label="Back">‹</a>
+        <a href="#index" class="window-back" aria-label="Back">‹</a>
         <button class="window-menu" aria-label="Menu">≡</button>
-        <a href="#project" class="window-next">Next ›</a>
+        <a href="#channel1" class="window-next">Next ›</a>
       </div>
 
-      <div class="window-content channel-content">
-        <span class="window-tag">EXAMPLE</span>
+      <div class="window-content hub-content">
+        <p class="page-eyebrow">CONTENTS</p>
+        <h1 class="page-title">CONTENTS</h1>
+        <p class="hub-lead">내 채널과 콘텐츠 운영 · 我的个人账号与内容运营——一个人把四个平台做起来。</p>
 
-        <div class="channel-bio-link">
-          <span class="channel-bio-label">more about me</span>
-          <a href="https://lnk.bio/lkiyoo0" target="_blank" rel="noopener" class="channel-bio-pill">
-            <span class="channel-bio-host">lnk.bio</span>
-            <span class="channel-bio-sep" aria-hidden="true">/</span>
-            <span class="channel-bio-handle">lkiyoo0</span>
-            <span class="channel-bio-arrow" aria-hidden="true">↗</span>
+        <div class="hub-grid">
+          <a href="#channel1" class="hub-card hub-card-green">
+            <span class="hub-card-num">CHANNEL 01</span>
+            <span class="hub-card-name">我的内容账号</span>
+            <span class="hub-card-desc">YouTube、小红书、抖音、B 站——中韩英三条线同时在跑。</span>
           </a>
-        </div>
-
-        <!-- Row 1: 3 YouTube (landscape 16:9) -->
-        <div class="channel-row channel-row-yt">
-          <a class="channel-card-yt" href="https://youtu.be/Qlp0CXD1NWE" target="_blank" rel="noopener">
-            <img src="assets/yt-1.jpg" alt="Living alone in Seoul" />
-            <span class="channel-play" aria-hidden="true"></span>
-          </a>
-          <a class="channel-card-yt" href="https://youtu.be/F6EyYGLiOUA" target="_blank" rel="noopener">
-            <img src="assets/yt-2.jpg" alt="Living Alone Diary" />
-            <span class="channel-play" aria-hidden="true"></span>
-          </a>
-          <a class="channel-card-yt" href="https://youtu.be/eMHE3sdVcBU" target="_blank" rel="noopener">
-            <img src="assets/yt-3.jpg" alt="KoR VLOG" />
-            <span class="channel-play" aria-hidden="true"></span>
-          </a>
-        </div>
-
-        <!-- Row 2: 5 Douyin (portrait 9:16 + URL text below) -->
-        <div class="channel-row channel-row-dy">
-          <a class="channel-card-dy" href="https://v.douyin.com/_SDBhTviz54/" target="_blank" rel="noopener">
-            <img class="channel-dy-cover" src="assets/dy-5.jpg" alt="圣水篇" />
-            <span class="channel-dy-url">https://v.douyin.com/_SDBhTviz54/</span>
-          </a>
-          <a class="channel-card-dy" href="https://v.douyin.com/PW96ikQTf8w/" target="_blank" rel="noopener">
-            <img class="channel-dy-cover" src="assets/dy-4.jpg" alt="龙山篇" />
-            <span class="channel-dy-url">https://v.douyin.com/PW96ikQTf8w/</span>
-          </a>
-          <a class="channel-card-dy" href="https://v.douyin.com/ro7XU88f5TA/" target="_blank" rel="noopener">
-            <img class="channel-dy-cover" src="assets/dy-1.jpg" alt="GD歌词" />
-            <span class="channel-dy-url">https://v.douyin.com/ro7XU88f5TA/</span>
-          </a>
-          <a class="channel-card-dy" href="https://v.douyin.com/XJDy-A0UsxE/" target="_blank" rel="noopener">
-            <img class="channel-dy-cover" src="assets/dy-3.jpg" alt="雅思7.0" />
-            <span class="channel-dy-url">https://v.douyin.com/XJDy-A0UsxE/</span>
-          </a>
-          <a class="channel-card-dy" href="https://v.douyin.com/ur1stvSlGu4/" target="_blank" rel="noopener">
-            <img class="channel-dy-cover" src="assets/dy-2.jpg" alt="Diet Tips" />
-            <span class="channel-dy-url">https://v.douyin.com/ur1stvSlGu4/</span>
+          <a href="#channel2" class="hub-card hub-card-blue">
+            <span class="hub-card-num">CHANNEL 02</span>
+            <span class="hub-card-name">《嗨皮海恩》中文版</span>
+            <span class="hub-card-desc">我负责编辑和运营，把韩国综艺搬到了中国的平台上。</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============= 4. PROJECT 01 — <嗨皮海恩> ============= -->
-  <section id="project" class="page" aria-label="My project — 嗨皮海恩">
+  <!-- ============= 5. CHANNEL 01 ============= -->
+  <section id="channel1" class="page" aria-label="Channel 01">
     <div class="window-frame">
       <div class="window-chrome">
         <div class="window-dots" aria-hidden="true">
@@ -187,34 +250,238 @@
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
         </div>
-        <a href="#channel" class="window-back" aria-label="Back">‹</a>
+        <a href="#contents" class="window-back" aria-label="Back">‹</a>
         <button class="window-menu" aria-label="Menu">≡</button>
-        <a href="#project2" class="window-next">Next ›</a>
+        <a href="#channel2" class="window-next">Next ›</a>
+      </div>
+
+      <div class="window-content channel1-content">
+        <p class="page-eyebrow">CONTENTS / CHANNEL 01</p>
+        <h1 class="page-title">我的内容矩阵</h1>
+        <p class="channel1-lead">YouTube · 小红书 · 抖音 · Bilibili — 一个人的多平台账号组，从拍摄到剪辑到数据复盘都是我自己做。</p>
+
+        <div class="ch01-grid">
+          <!-- PLATFORM -->
+          <section class="ch01-col ch01-col-platform">
+            <h2 class="ch01-col-title">PLATFORM</h2>
+
+            <a href="https://linktr.ee/raykiyo" target="_blank" rel="noopener" class="ch01-linktree">
+              <img src="assets/linktree-raykiyo.jpg" alt="linktr.ee/raykiyo — Kiyo Ray" />
+              <span class="ch01-linktree-cap">我的 Linktree 主页：8K 位关注者从这里进入我的小红书、B 站、抖音与邮箱。</span>
+            </a>
+
+            <div class="ch01-bio-link">
+              <span class="channel-bio-label">more about me</span>
+              <a href="https://linktr.ee/raykiyo" target="_blank" rel="noopener" class="channel-bio-pill">
+                <span class="channel-bio-host">linktr.ee</span>
+                <span class="channel-bio-sep" aria-hidden="true">/</span>
+                <span class="channel-bio-handle">raykiyo</span>
+                <span class="channel-bio-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <ul class="ch01-platforms">
+              <li>
+                <span class="p-name">YouTube</span>
+                <span class="p-handle">@lei_kiyo</span>
+                <span class="p-stat">2023 ~ · 2,500+ 구독자</span>
+              </li>
+              <li>
+                <span class="p-name">小红书</span>
+                <span class="p-handle">@kiyo不kiyo</span>
+                <span class="p-stat">1.4만 팔로워 · 52.3만 좋아요</span>
+              </li>
+              <li>
+                <span class="p-name">Bilibili</span>
+                <span class="p-handle">kiyo不kiyo 的个人空间</span>
+                <span class="p-stat">中文长视频</span>
+              </li>
+              <li>
+                <span class="p-name">抖音</span>
+                <span class="p-handle">kiyo不kiyo</span>
+                <span class="p-stat">短视频 · 街访 · 备考</span>
+              </li>
+            </ul>
+
+            <ul class="ch01-tags">
+              <li>일상 브이로그</li>
+              <li>뷰티</li>
+              <li>ASMR</li>
+              <li>사진</li>
+              <li>커버</li>
+            </ul>
+          </section>
+
+          <!-- SHORT -->
+          <section class="ch01-col ch01-col-short">
+            <h2 class="ch01-col-title">SHORT</h2>
+            <div class="ch01-stack">
+              <a class="ch01-card-short" href="https://v.douyin.com/_SDBhTviz54/" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/dy-1.jpg" alt="圣水篇" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">圣水篇</span>
+                <span class="ch01-card-sub">首尔圣水洞街访 · 24.2万播放</span>
+              </a>
+              <a class="ch01-card-short" href="https://v.douyin.com/PW96ikQTf8w/" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/dy-2.jpg" alt="龙山篇" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">龙山篇</span>
+                <span class="ch01-card-sub">龙山城市漫游 · 14.2万播放</span>
+              </a>
+              <a class="ch01-card-short" href="https://v.douyin.com/XJDy-A0UsxE/" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/dy-3.jpg" alt="雅思 7.0" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">纯自学雅思 7.0</span>
+                <span class="ch01-card-sub">备考经验与 tips · 5.9万播放</span>
+              </a>
+              <a class="ch01-card-short" href="https://v.douyin.com/Rjt4odleUSw/" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/dy-4.jpg" alt="day in my life" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">day in my life</span>
+                <span class="ch01-card-sub">一天的生活记录 · 6.7万播放</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- LONG -->
+          <section class="ch01-col ch01-col-long">
+            <h2 class="ch01-col-title">LONG</h2>
+            <div class="ch01-stack">
+              <a class="ch01-card-long" href="https://youtu.be/Qlp0CXD1NWE" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/yt-1.jpg" alt="Living alone in Seoul" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">Living alone in Seoul ｜room tour</span>
+                <span class="ch01-card-sub">首尔独居：房间 tour 到出门的一整天</span>
+              </a>
+              <a class="ch01-card-long" href="https://youtu.be/F6EyYGLiOUA" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/yt-2.jpg" alt="Living Alone Diary" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">Living Alone Diary｜self-care</span>
+                <span class="ch01-card-sub">独居日记：自我护理、期末自习、一个人剪头发</span>
+              </a>
+              <a class="ch01-card-long" href="https://www.youtube.com/watch?v=eMHE3sdVcBU" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/yt-3.jpg" alt="KoR VLOG" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">KoR VLOG｜date with me</span>
+                <span class="ch01-card-sub">韩国约会日与烟花祭的周末</span>
+              </a>
+              <a class="ch01-card-long" href="https://www.youtube.com/watch?v=3yWtm9xEwsw" target="_blank" rel="noopener">
+                <span class="ch01-card-media">
+                  <img src="assets/yt-4.jpg" alt="Vlog: Living alone in Seoul" />
+                  <span class="ch01-play" aria-hidden="true"></span>
+                </span>
+                <span class="ch01-card-title">Vlog｜back to school…moving on</span>
+                <span class="ch01-card-sub">开学季 · 一个人的新阶段</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Data review -->
+        <section class="ch01-analytics">
+          <div class="ch01-analytics-head">
+            <h2>数据复盘 <span>YOUTUBE ANALYTICS</span></h2>
+            <p>代表作《Living alone in Seoul》后台数据</p>
+          </div>
+          <ul class="ch01-stats">
+            <li><span class="s-num">30,832</span><span class="s-label">播放次数</span></li>
+            <li><span class="s-num">986.5<span class="s-unit"> 小时</span></span><span class="s-label">观看时长</span></li>
+            <li><span class="s-num">1,271</span><span class="s-label">带来的订阅</span></li>
+            <li><span class="s-num">594,617</span><span class="s-label">缩略图曝光</span></li>
+            <li><span class="s-num">3.9<span class="s-unit">%</span></span><span class="s-label">缩略图点击率</span></li>
+          </ul>
+          <p class="ch01-analytics-note">复盘方式：把每条片子的曝光与点击率对照标题、封面一起看，决定下一条用什么角度切入；平台之间按"能拍什么"分配题材，而不是同一素材平均分发。</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 6. CHANNEL 02 — 嗨皮海恩 ============= -->
+  <section id="channel2" class="page" aria-label="Channel 02 — 嗨皮海恩">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <a href="#channel1" class="window-back" aria-label="Back">‹</a>
+        <button class="window-menu" aria-label="Menu">≡</button>
+        <a href="#event" class="window-next">Next ›</a>
       </div>
 
       <div class="window-content project-content">
-        <!-- (page eyebrow removed per request) -->
-        <h1 class="page-title">MY PROJECT</h1>
+        <p class="page-eyebrow">CONTENTS / CHANNEL 02</p>
+        <h1 class="page-title">&lt;嗨皮海恩&gt; <span class="project-title-alt">해피해은 · HAEPPY</span></h1>
+        <p class="project-summary">把韩国综艺的 YouTube 视频翻成中文，在 B 站等中国平台做起来。</p>
 
         <article class="project-pptx">
-          <h2 class="project-title-ko">&lt;嗨皮海恩&gt;</h2>
+          <p class="project-meta-ko">
+            <span class="meta-key">기간</span>
+            <span class="meta-val">2023.12 – 2024.06</span>
+          </p>
           <p class="project-meta-ko">
             <span class="meta-key">담당</span>
-            <span class="meta-val">편집</span>
+            <span class="meta-val">운영 | 편집</span>
           </p>
+          <p class="project-meta-ko">
+            <span class="meta-key">채널</span>
+            <span class="meta-val">Bilibili · 哔哩哔哩《嗨皮海恩》</span>
+          </p>
+          <p class="project-meta-ko">
+            <span class="meta-key">링크</span>
+            <span class="meta-val"><a href="https://b23.tv/975VwbQ" target="_blank" rel="noopener">https://b23.tv/975VwbQ ↗</a></span>
+          </p>
+
+          <div class="case">
+            <div class="case-block">
+              <span class="case-label">项目背景</span>
+              <p>韩国综艺《해피해은(HAEPPY)》在 YouTube 持续更新，但中文观众缺少一个稳定的中文入口，节目组需要在中国平台建立自己的内容线。</p>
+            </div>
+            <div class="case-block">
+              <span class="case-label">个人职责</span>
+              <p>负责该节目主要中文版本的编辑与账号运营——把 YouTube 视频全数本地化为中文（翻译、剪辑、包装），并在中国平台（B 站等）持续发布。</p>
+            </div>
+            <div class="case-block">
+              <span class="case-label">解决方案</span>
+              <p>建立一条可复用的中文本地化流程：选片 → 翻译与校对 → 剪辑与字幕包装 → 标题与封面 → 分发节奏。</p>
+            </div>
+            <div class="case-block">
+              <span class="case-label">结果</span>
+              <p>中文内容线稳定运转，成为节目在中文市场持续曝光的窗口。以下为已上线的中文版本。</p>
+            </div>
+          </div>
 
           <div class="bili-grid">
             <a class="bili-card" href="https://www.bilibili.com/video/BV1qDE36kEjh" target="_blank" rel="noopener">
               <img src="assets/bili-1.jpg" alt="嗨皮海恩 1" />
+              <span class="bili-cap">中文字幕版 01 · 中文配音与字幕同步整理</span>
             </a>
             <a class="bili-card" href="https://www.bilibili.com/video/BV1aDTc6kEJv" target="_blank" rel="noopener">
               <img src="assets/bili-2.jpg" alt="嗨皮海恩 2" />
+              <span class="bili-cap">中文字幕版 02 · 同一梗的中文化表达处理</span>
             </a>
             <a class="bili-card" href="https://www.bilibili.com/video/BV19A8n6dE97" target="_blank" rel="noopener">
               <img src="assets/bili-3.jpg" alt="嗨皮海恩 3" />
+              <span class="bili-cap">中文字幕版 03 · 剪辑节奏按中文语感重排</span>
             </a>
             <a class="bili-card" href="https://www.bilibili.com/video/BV1cLYg6UEag" target="_blank" rel="noopener">
               <img src="assets/bili-4.jpg" alt="嗨皮海恩 4" />
+              <span class="bili-cap">中文字幕版 04 · 标题与封面本地化</span>
             </a>
           </div>
         </article>
@@ -222,8 +489,8 @@
     </div>
   </section>
 
-  <!-- ============= 5. PROJECT 02 — <불청객> ============= -->
-  <section id="project2" class="page" aria-label="My project — 불청객">
+  <!-- ============= 7. EVENT (hub) ============= -->
+  <section id="event" class="page hub-page" aria-label="Event">
     <div class="window-frame">
       <div class="window-chrome">
         <div class="window-dots" aria-hidden="true">
@@ -231,47 +498,36 @@
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
         </div>
-        <a href="#project" class="window-back" aria-label="Back">‹</a>
+        <a href="#channel2" class="window-back" aria-label="Back">‹</a>
         <button class="window-menu" aria-label="Menu">≡</button>
-        <a href="#project3" class="window-next">Next ›</a>
+        <a href="#concert" class="window-next">Next ›</a>
       </div>
 
-      <div class="window-content project-content">
-        <!-- (page eyebrow removed per request) -->
-        <h1 class="page-title">MY PROJECT</h1>
+      <div class="window-content hub-content">
+        <p class="page-eyebrow">EVENT</p>
+        <h1 class="page-title">EVENT</h1>
+        <p class="hub-lead">공연 · 행사 기획 · 演出与活动企划——把演出信息结构化，管好票务渠道与 SNS 宣传节奏。</p>
 
-        <article class="project-pptx project-01">
-          <h2 class="project-title-ko">&lt;불청객&gt;</h2>
+        <div class="hub-grid">
+          <a href="#concert" class="hub-card hub-card-orange">
+            <span class="hub-card-num">CONCERT</span>
+            <span class="hub-card-name">THE Dreamers</span>
+            <span class="hub-card-desc">首尔 K-POP 故事演唱会：13 个场次、每周六晚 7 点开演。演出企划与内容营销团队的一员。</span>
+          </a>
+        </div>
 
-          <div class="project-01-layout">
-            <div class="project-side">
-              <p class="project-meta-ko">
-                <span class="meta-key">장르</span>
-                <span class="meta-val">단편영화</span>
-              </p>
-              <p class="project-meta-ko">
-                <span class="meta-key">담당</span>
-                <span class="meta-val">촬영 | 편집</span>
-              </p>
-              <p class="project-award">
-                *제14회 충무로 단편, 독립영화제-심사위원 특별상
-              </p>
-              <figure class="project-crew">
-                <img src="assets/proj01-crew.jpg" alt="불청객 crew list" />
-              </figure>
-            </div>
-
-            <figure class="project-poster">
-              <img src="assets/proj01-poster.jpg" alt="불청객 poster" />
-            </figure>
-          </div>
-        </article>
+        <ul class="event-facts">
+          <li><span class="ef-key">기간</span><span class="ef-val">2026.11.21 – 2027.02.13</span></li>
+          <li><span class="ef-key">공연</span><span class="ef-val">매주 토요일 7 PM</span></li>
+          <li><span class="ef-key">장소</span><span class="ef-val">팝틴스트홀 POPTINST HALL</span></li>
+          <li><span class="ef-key">LINE UP</span><span class="ef-val">DIGNITY · AIMERS</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============= 6. PROJECT 03 — <북작북작> ============= -->
-  <section id="project3" class="page" aria-label="My project — 북작북작">
+  <!-- ============= 8. CONCERT — THE Dreamers ============= -->
+  <section id="concert" class="page" aria-label="Concert — THE Dreamers">
     <div class="window-frame">
       <div class="window-chrome">
         <div class="window-dots" aria-hidden="true">
@@ -279,51 +535,156 @@
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
         </div>
-        <a href="#project2" class="window-back" aria-label="Back">‹</a>
+        <a href="#event" class="window-back" aria-label="Back">‹</a>
+        <button class="window-menu" aria-label="Menu">≡</button>
+        <a href="#film" class="window-next">Next ›</a>
+      </div>
+
+      <div class="window-content concert-content">
+        <p class="page-eyebrow">EVENT / CONCERT</p>
+        <h1 class="page-title">THE Dreamers</h1>
+        <p class="concert-sub">K-POP STORY CONCERT — A story of rising K-POP idols, live on stage.</p>
+
+        <div class="concert-grid">
+          <!-- left: poster -->
+          <figure class="concert-poster-col">
+            <div class="concert-poster">
+              <img src="assets/concert-poster.jpg" alt="THE Dreamers 公演海报" />
+            </div>
+            <figcaption class="fig-cap">官方演出海报 · THE Dreamers（Presented by LEQWORKS）</figcaption>
+
+            <a href="https://linktr.ee/thedreamers.show?utm_source=linktree_profile_share&amp;ltsid=0669c44c-e554-4a8c-8f64-23ac8e69e6d6" target="_blank" rel="noopener" class="concert-link">
+              <span class="concert-link-label">TICKETS &amp; INFO</span>
+              <span class="concert-link-host">linktr.ee / thedreamers.show</span>
+              <span class="concert-link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="fig-cap">官方 Linktree：票务渠道、演出申请与联系方式集中在一页。</p>
+          </figure>
+
+          <!-- right: info + line up -->
+          <div class="concert-info">
+            <ul class="concert-meta">
+              <li><span class="cm-key">기간</span><span class="cm-val">2026.11.21 – 2027.02.13 <em>13회차 공연</em></span></li>
+              <li><span class="cm-key">공연</span><span class="cm-val">매주 토요일 7 PM</span></li>
+              <li><span class="cm-key">장소</span><span class="cm-val">팝틴스트홀 POPTINST HALL<br /><small>서울 종로구 자하문로 307 지하3층</small></span></li>
+              <li><span class="cm-key">진행</span><span class="cm-val">Presented by LEQWORKS</span></li>
+              <li><span class="cm-key">담당</span><span class="cm-val">공연 기획 &amp; 콘텐츠 마케팅팀</span></li>
+              <li><span class="cm-key">안내</span><span class="cm-val">@kpop.thedreamers <small>Instagram · TikTok · YouTube</small></span></li>
+            </ul>
+
+            <div class="ticket-block">
+              <h2 class="block-title">TICKETS</h2>
+              <ul class="ticket-list">
+                <li><span class="tk-region">Domestic</span> NOL 티켓 · 네이버 예약 · 쿠팡</li>
+                <li><span class="tk-region">Global</span> KKday · Trip.com</li>
+                <li><span class="tk-region">Pre-show</span> Application Form (사전 신청)</li>
+              </ul>
+            </div>
+
+            <div class="cast-block">
+              <h2 class="block-title">LINE UP</h2>
+              <figure class="cast-figure">
+                <img src="assets/concert-cast.jpg" alt="THE Dreamers CAST — DIGNITY / AIMERS" />
+              </figure>
+              <ul class="cast-list">
+                <li>
+                  <span class="cast-name">디그니티 <em>DIGNITY</em></span>
+                  <span class="cast-desc">2024년 7월 데뷔 · 공식 팬덤명 ‘티어(TYer)’</span>
+                </li>
+                <li>
+                  <span class="cast-name">에이미스 <em>AIMERS</em></span>
+                  <span class="cast-desc">2022년 11월 데뷔 · 공식 팬덤명 ‘에이미밍(AIMING)’</span>
+                </li>
+              </ul>
+              <p class="cast-note">※ 출연 그룹은 회차마다 다릅니다. 구매하신 날짜의 세트리리스트를 꼭 확인해 주세요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 9. FILM — <불청객> ============= -->
+  <section id="film" class="page" aria-label="Film — 불청객">
+    <div class="window-frame">
+      <div class="window-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <a href="#concert" class="window-back" aria-label="Back">‹</a>
         <button class="window-menu" aria-label="Menu">≡</button>
         <a href="#photo" class="window-next">Next ›</a>
       </div>
 
       <div class="window-content project-content">
-        <!-- (page eyebrow removed per request) -->
-        <h1 class="page-title">MY PROJECT</h1>
+        <p class="page-eyebrow">FILM</p>
+        <h1 class="page-title">&lt;불청객&gt; <span class="project-title-alt">DOMANI BULANCE</span></h1>
+        <p class="project-summary">一部关于"在城市的背街小巷游荡、与陌生女性相遇却什么都没发生"的短片——我第一次从企划到后期全程参与。</p>
 
-        <article class="project-pptx project-02">
-          <h2 class="project-title-ko">&lt;북작북작&gt;</h2>
+        <article class="project-pptx project-01">
           <p class="project-meta-ko">
             <span class="meta-key">장르</span>
-            <span class="meta-val">예능</span>
+            <span class="meta-val">단편영화</span>
+          </p>
+          <p class="project-meta-ko">
+            <span class="meta-key">기간</span>
+            <span class="meta-val">2024</span>
           </p>
           <p class="project-meta-ko">
             <span class="meta-key">담당</span>
-            <span class="meta-val">촬영 | 편집</span>
+            <span class="meta-val">촬영 (Dir. of Photography) · 편집 (Editors)</span>
+          </p>
+          <p class="project-meta-ko">
+            <span class="meta-key">제작</span>
+            <span class="meta-val">HYBE MEDIA STUDIO</span>
+          </p>
+          <p class="project-meta-ko">
+            <span class="meta-key">영상</span>
+            <span class="meta-val"><a href="https://www.youtube.com/watch?v=csOuJyHe0Xs" target="_blank" rel="noopener">YouTube ↗</a></span>
           </p>
 
-          <div class="project-02-stills">
-            <figure class="project-fig">
-              <img src="assets/proj02-still-1.png" alt="북작북작 still 1" />
-            </figure>
-            <figure class="project-fig">
-              <img src="assets/proj02-still-2.png" alt="북작북작 still 2" />
-            </figure>
+          <div class="case">
+            <div class="case-block">
+              <span class="case-label">项目背景</span>
+              <p>《불청객》由 HYBE MEDIA STUDIO 制作，导演 성호 윤화。这是我第一次从企划到后期全程参与的短片。</p>
+            </div>
+            <div class="case-block">
+              <span class="case-label">个人职责</span>
+              <p>企划阶段与 5 名组员一起做剧本研究与分镜（콘티），协助导演进行演员选定与道具准备；拍摄前负责器材租赁与相机／灯光设置；拍摄当日提前到场准备，与导演协作完成全天拍摄；后期担任剪辑，发现天气导致的画面问题后与导演商议并补拍，同时清理录音噪点。片尾职员表署名：촬영 / 편집。</p>
+            </div>
+            <div class="case-block">
+              <span class="case-label">解决方案</span>
+              <p>在 5 人小队、无专职灯光与美术的条件下跑通一条完整生产链：剧本研究 → 分镜 → 器材与布光预置 → 现场拍摄 → 天气应急预案（补拍）→ 声音清理交付。</p>
+            </div>
+            <div class="case-block">
+              <span class="case-label">结果</span>
+              <p>入选第 14 届忠武短片独立电影节，获<strong>评审委员特别赏</strong>（심사위원 특별상）；完整成片公开于 YouTube。</p>
+            </div>
           </div>
 
-          <div class="project-video">
-            <iframe
-              src="https://www.youtube.com/embed/3OoHEQV2Qv0"
-              title="북작북작"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+          <div class="project-01-layout">
+            <div class="project-side">
+              <p class="project-award">*제14회 충무로 단편, 독립영화제-심사위원 특별상</p>
+              <figure class="project-crew">
+                <img src="assets/proj01-crew.jpg" alt="불청객 crew list" />
+                <figcaption class="fig-cap">片尾职员表：本人担任摄影（촬영）与剪辑（편집）</figcaption>
+              </figure>
+            </div>
+
+            <figure class="project-poster">
+              <img src="assets/proj01-poster.jpg" alt="불청객 poster" />
+              <figcaption class="fig-cap">官方海报 · DOMANI BULANCE（HYBE MEDIA STUDIO）</figcaption>
+            </figure>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============= 7. PHOTO BY ME ============= -->
-  <section id="photo" class="page" aria-label="Photo by me">
+  <!-- ============= 10. PHOTO — Portrait Photo Book ============= -->
+  <section id="photo" class="page" aria-label="Photo book">
     <div class="window-frame">
       <div class="window-chrome">
         <div class="window-dots" aria-hidden="true">
@@ -331,14 +692,15 @@
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
         </div>
-        <a href="#project3" class="window-back" aria-label="Back">‹</a>
+        <a href="#film" class="window-back" aria-label="Back">‹</a>
         <button class="window-menu" aria-label="Menu">≡</button>
         <a href="#skill" class="window-next">Next ›</a>
       </div>
 
       <div class="window-content photo-content">
-        <!-- (page eyebrow removed per request) -->
-        <h1 class="page-title photo-title">My Portrait Collection</h1>
+        <p class="page-eyebrow">PHOTO</p>
+        <h1 class="page-title photo-title">Portrait Photo Book</h1>
+        <p class="photo-lead">개인 사진집 — 촬영, 스타일링, 후반 작업까지 직접 정리한 여섯 개의 그룹.</p>
 
         <div class="photo-groups" id="photoGroups">
           <button class="photo-group" data-group="retro" type="button">
@@ -346,31 +708,49 @@
               <img src="assets/photos/retro-1.jpg" alt="Retro Warm Tone" />
             </span>
             <span class="photo-group-name">Retro Warm Tone</span>
+            <span class="photo-group-cap">暖调的复古质感，光线偏柔的一组。</span>
           </button>
           <button class="photo-group" data-group="silk" type="button">
             <span class="photo-group-cover">
-              <img src="assets/photos/silk-1.jpg" alt="Silk & Classic" />
+              <img src="assets/photos/silk-1.jpg" alt="Silk &amp; Classic" />
             </span>
             <span class="photo-group-name">Silk &amp; Classic</span>
+            <span class="photo-group-cap">丝质与经典造型，安静的一组。</span>
           </button>
           <button class="photo-group" data-group="midnight" type="button">
             <span class="photo-group-cover">
               <img src="assets/photos/midnight-1.jpg" alt="Midnight Romance" />
             </span>
             <span class="photo-group-name">Midnight Romance</span>
+            <span class="photo-group-cap">夜色与情绪，画面偏暗的一组。</span>
           </button>
           <button class="photo-group" data-group="friends" type="button">
             <span class="photo-group-cover">
               <img src="assets/photos/friends-1.jpg" alt="Friends" />
             </span>
             <span class="photo-group-name">Friends</span>
+            <span class="photo-group-cap">和朋友一起拍，记录关系的一组。</span>
+          </button>
+          <button class="photo-group" data-group="forest" type="button">
+            <span class="photo-group-cover">
+              <img src="assets/photos/forest-1.jpg" alt="White Horse in the Forest" />
+            </span>
+            <span class="photo-group-name">White Horse in the Forest</span>
+            <span class="photo-group-cap">森林与白马之间的白纱写真。숲과 흰 말, 웨딩 스틸.</span>
+          </button>
+          <button class="photo-group" data-group="swing" type="button">
+            <span class="photo-group-cover">
+              <img src="assets/photos/swing-1.jpg" alt="Swing in the Meadow" />
+            </span>
+            <span class="photo-group-name">Swing in the Meadow</span>
+            <span class="photo-group-cap">草坪秋千上的两张脸。들판의 그네 위, 두 사람의 표정.</span>
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============= 8. MY SKILL ============= -->
+  <!-- ============= 11. MY SKILL ============= -->
   <section id="skill" class="page" aria-label="My skill">
     <div class="window-frame">
       <div class="window-chrome">
@@ -385,11 +765,8 @@
       </div>
 
       <div class="window-content skill-content">
-        <!-- (page eyebrow removed per request) -->
-
         <h1 class="page-title skill-title">MY SKILL</h1>
 
-        <!-- Main skill table (per skill.pdf: 3 columns) -->
         <div class="skill-table-wrap">
           <table class="skill-table">
             <thead>
@@ -404,6 +781,11 @@
                 <td class="skill-td skill-td-key">영상</td>
                 <td class="skill-td skill-td-rank">상</td>
                 <td class="skill-td skill-td-prog skill-red">프리미어, Final Cut, CapCut, 애프터 이펙트</td>
+              </tr>
+              <tr>
+                <td class="skill-td skill-td-key">기획</td>
+                <td class="skill-td skill-td-rank">중</td>
+                <td class="skill-td skill-td-prog skill-red">기획안 · 대본 · 콘티 · 씬브레이크다운 · 구성안 작성</td>
               </tr>
               <tr>
                 <td class="skill-td skill-td-key">그래픽</td>
@@ -423,13 +805,12 @@
               <tr>
                 <td class="skill-td skill-td-key">컴퓨터</td>
                 <td class="skill-td skill-td-rank">상</td>
-                <td class="skill-td skill-td-prog skill-red">워드,엑셀, PPT,한글, Canva, Notion</td>
+                <td class="skill-td skill-td-prog skill-red">워드, 엑셀, PPT, 한글, Canva, Notion</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Language row (per skill.pdf) -->
         <div class="skill-lang-wrap">
           <table class="skill-lang">
             <tbody>
@@ -445,11 +826,13 @@
             </tbody>
           </table>
         </div>
+
+        <p class="skill-foot">TOPIK 6급 · IELTS 7 · 중국어 모국어 — 중국어·한국어·영어 3개 국어로 기획안과 SNS 콘텐츠를 직접 만들 수 있습니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============= 9. CONTACT ME ============= -->
+  <!-- ============= 12. CONTACT ME ============= -->
   <section id="contact" class="page contact-page" aria-label="Contact me">
     <div class="window-frame">
       <div class="window-chrome">
@@ -464,7 +847,6 @@
       </div>
 
       <div class="window-content contact-content">
-        <!-- (page eyebrow removed per request) -->
         <h1 class="page-title">CONTACT ME</h1>
 
         <p class="contact-thanks">
@@ -474,25 +856,29 @@
         <ul class="contact-list">
           <li><span class="contact-key">Email</span><a href="mailto:lkiyoo04567@gmail.com">lkiyoo04567@gmail.com</a></li>
           <li><span class="contact-key">Phone</span><a href="tel:+8201046830901">+82 01046830901</a></li>
+          <li><span class="contact-key">Links</span><a href="https://linktr.ee/raykiyo" target="_blank" rel="noopener">linktr.ee/raykiyo ↗</a></li>
         </ul>
 
-        <!-- 4 folder icons (matching PPTX slide 12) -->
         <nav class="folders folders-mini" aria-label="Sections">
           <a href="#about" class="folder folder-mini folder-about" data-target="about" aria-label="About me">
             <span class="folder-icon folder-icon-red"></span>
-            <span class="folder-name">about me</span>
+            <span class="folder-name">ABOUT ME</span>
           </a>
-          <a href="#project" class="folder folder-mini folder-project" data-target="project" aria-label="My project">
+          <a href="#contents" class="folder folder-mini folder-contents" data-target="contents" aria-label="Contents">
             <span class="folder-icon folder-icon-green"></span>
-            <span class="folder-name">project</span>
+            <span class="folder-name">CONTENTS</span>
           </a>
-          <a href="#photo" class="folder folder-mini folder-photo" data-target="photo" aria-label="Photo by me">
-            <span class="folder-icon folder-icon-blue"></span>
-            <span class="folder-name">photo</span>
-          </a>
-          <a href="#channel" class="folder folder-mini folder-channel" data-target="channel" aria-label="My channel">
+          <a href="#event" class="folder folder-mini folder-event" data-target="event" aria-label="Event">
             <span class="folder-icon folder-icon-orange"></span>
-            <span class="folder-name">channel</span>
+            <span class="folder-name">EVENT</span>
+          </a>
+          <a href="#film" class="folder folder-mini folder-film" data-target="film" aria-label="Film">
+            <span class="folder-icon folder-icon-blue"></span>
+            <span class="folder-name">FILM</span>
+          </a>
+          <a href="#photo" class="folder folder-mini folder-photo" data-target="photo" aria-label="Photo">
+            <span class="folder-icon folder-icon-purple"></span>
+            <span class="folder-name">PHOTO</span>
           </a>
         </nav>
       </div>

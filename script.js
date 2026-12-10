@@ -176,12 +176,11 @@
     io.observe(about);
   })();
 
-  /* ---------- About me: language toggle (EN ↔ 한국어) ---------- */
+  /* ---------- About me: language toggle (EN / 한국어 / 中文) ---------- */
   (function setupLangToggle() {
     const buttons = document.querySelectorAll("#about .lang-btn");
-    const bioEn = document.querySelector("#about .about-bio-en");
-    const bioKo = document.querySelector("#about .about-bio-ko");
-    if (!buttons.length || !bioEn || !bioKo) return;
+    const panels = document.querySelectorAll("#about .about-panel");
+    if (!buttons.length || !panels.length) return;
 
     function setLang(lang) {
       buttons.forEach((b) => {
@@ -189,8 +188,9 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
-      bioEn.hidden = lang !== "en";
-      bioKo.hidden = lang !== "ko";
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panel !== lang;
+      });
     }
 
     buttons.forEach((btn) => {
@@ -254,12 +254,26 @@
       "assets/photos/friends-5.jpg",
       "assets/photos/friends-6.jpg",
     ],
+    forest: [
+      "assets/photos/forest-1.jpg",
+      "assets/photos/forest-2.jpg",
+      "assets/photos/forest-3.jpg",
+      "assets/photos/forest-4.jpg",
+      "assets/photos/forest-5.jpg",
+      "assets/photos/forest-6.jpg",
+    ],
+    swing: [
+      "assets/photos/swing-1.jpg",
+      // 图11–图14 补齐后依次追加 swing-2.jpg … swing-5.jpg
+    ],
   };
   const GROUP_NAMES = {
     retro: "Retro Warm Tone",
     silk: "Silk & Classic",
     midnight: "Midnight Romance",
     friends: "Friends",
+    forest: "White Horse in the Forest",
+    swing: "Swing in the Meadow",
   };
 
   let lbList = [];
