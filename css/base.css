@@ -190,21 +190,33 @@ table {
 
 .window-content {
   flex: 1;
+  /* 显式宽度：内容容器是 flex 子项，带 margin:auto 时会自动收缩到内容宽度，
+     居中且宽度随内容变化；加上 width:100% 才会先铺满再按 max-width 收窄 */
+  width: 100%;
   padding: 48px 56px 72px;
+}
+
+/* 页面小字（章节名）：与 Next 同一行的右侧槽位 */
+.window-eyebrow {
+  position: absolute;
+  top: 50%;
+  right: 96px;
+  transform: translateY(calc(-50% + 22px));
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  user-select: none;
 }
 
 /* =========================================================
    TYPOGRAPHY
    ========================================================= */
-.page-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--ink-mute);
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
 .page-title {
   font-size: 44px;
   font-weight: 700;
@@ -242,11 +254,13 @@ table {
   .dot { width: 11px; height: 11px; margin-right: 6px; }
   .window-menu { right: 14px; }
   .window-next { right: 14px; }
+  .window-eyebrow { right: 72px; max-width: 52%; }
 }
 
 @media (max-width: 560px) {
   .window-content { padding: 24px 16px 40px; }
   .page-title { font-size: 30px; }
+  .window-eyebrow { font-size: 10px; letter-spacing: 0.12em; right: 68px; max-width: 54%; }
 }
 
 /* 尊重系统减少动效设置 */

@@ -67,10 +67,10 @@ window.SITE = {
      진입점 4개 (커버 폴더 · 카탈로그 · CONTACT 아이콘共用)
      ======================================================= */
   nav: [
-    { id: "about", label: "ABOUT ME", sub: "자기소개 · 역량 소개", href: "#about", preview: "assets/img/about/me.jpg" },
-    { id: "contents", label: "CONTENTS", sub: "개인 채널 · 중국 채널 운영", href: "#contents", preview: "assets/img/channel/yt-1.jpg" },
-    { id: "event", label: "EVENT", sub: "공연 및 행사 기획", href: "#event", preview: "assets/img/concert/poster.jpg" },
-    { id: "photo", label: "PHOTO", sub: "포토 컬렉션", href: "#photo", preview: "assets/img/photos/forest-1.jpg" }
+    { id: "about", label: "ABOUT ME", sub: "자기소개 · 역량 소개", href: "#about" },
+    { id: "contents", label: "CONTENTS", sub: "개인 채널 · 중국 채널 운영", href: "#contents" },
+    { id: "event", label: "EVENT", sub: "공연 및 행사 기획", href: "#event" },
+    { id: "photo", label: "PHOTO", sub: "포토 컬렉션", href: "#photo" }
   ],
 
   /* =======================================================
@@ -119,7 +119,7 @@ window.SITE = {
       channel2: {
         num: "CHANNEL 02",
         name: "嗨皮海恩",
-        desc: "<해피해은> 중국 플랫폼 운영",
+        desc: "嗨皮海恩 · 중국 플랫폼 운영",
         href: "#channel2",
         tone: "blue"
       }
@@ -214,36 +214,6 @@ window.SITE = {
               { label: "댓글", value: "51" },
               { label: "저장", value: "249" }
             ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-4.jpg",
-            fit: "contain",
-            alt: "韩剧般热血的🇰🇷大学生活",
-            title: "韩剧般热血的🇰🇷大学生活 #高丽大学 #韩国校庆",
-            href: "https://www.douyin.com/video/7642899349818761189",
-            stats: [
-              { label: "조회수", value: "230,163" },
-              { label: "좋아요", value: "9,116" },
-              { label: "공유", value: "999" },
-              { label: "댓글", value: "41" },
-              { label: "저장", value: "810" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-5.jpg",
-            fit: "contain",
-            alt: "当我读懂GD在吒新歌WDA的rap歌词",
-            title: "当我读懂GD在吒新歌WDA的rap歌词！ #aespa #wda #权志龙",
-            href: "https://v.douyin.com/ro7XU88f5TA/",
-            stats: [
-              { label: "조회수", value: "530,716" },
-              { label: "좋아요", value: "29,083" },
-              { label: "공유", value: "3,661" },
-              { label: "댓글", value: "147" },
-              { label: "저장", value: "1,670" }
-            ]
           }
         ]
       },
@@ -322,7 +292,7 @@ window.SITE = {
       concert: {
         num: "CONCERT",
         name: "THE Dreamers",
-        desc: "CAST：AIMERS, DIGNITY",
+        desc: ["K-POP STORY CONCERT", "CAST: AIMERS, DIGNITY"],
         href: "#concert",
         tone: "orange"
       }
@@ -340,6 +310,7 @@ window.SITE = {
       eyebrow: "EVENT / CONCERT",
       title: "THE Dreamers",
       titleAlt: "",
+      summary: ["K-POP STORY CONCERT", "CAST: AIMERS, DIGNITY"],
       tags: ["공연 기획", "콘텐츠 마케팅", "SNS 홍보"],
       meta: [
         { key: "담당", value: "공연 기획 & 콘텐츠 마케팅팀" },
@@ -368,16 +339,15 @@ window.SITE = {
         {
           type: "split",
           left: {
-            type: "cast",
-            title: "LINE UP",
-            figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers CAST — DIGNITY / AIMERS" }
-          },
-          right: {
             type: "figure",
             src: "assets/img/concert/poster.jpg",
             alt: "THE Dreamers 공연 포스터",
-            caption: "공식 공연 포스터 · THE Dreamers(Presented by LEQWORKS)",
             href: "https://linktr.ee/thedreamers.show?utm_source=linktree_profile_share&ltsid=0669c44c-e554-4a8c-8f64-23ac8e69e6d6"
+          },
+          right: {
+            type: "cast",
+            title: "LINE UP",
+            figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers CAST — DIGNITY / AIMERS" }
           }
         }
       ]
@@ -396,8 +366,8 @@ window.SITE = {
       duties: {
         title: "업무 설명",
         items: [
-          { key: "편집", value: "영상 편집, 색보정, 보충 촬영 진행, 오디오 처리 등" },
-          { key: "계정 운영", value: "채널 페이지 관리, 썸네일 제작, 영상 타이틀 기획 등" }
+          "영상 편집, 색보정, 보충 촬영 진행, 오디오 처리 등",
+          "채널 페이지 관리, 썸네일 제작, 영상 타이틀 기획 등"
         ]
       },
       sections: [
@@ -443,7 +413,7 @@ window.SITE = {
      ======================================================= */
   photo: {
     eyebrow: "PHOTO",
-    title: "Portrait Photo Book",
+    title: "Photo Book",
     groups: [
       {
         key: "retro",

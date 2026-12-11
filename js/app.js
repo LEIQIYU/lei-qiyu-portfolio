@@ -554,10 +554,21 @@
   }
 
   /* =======================================================
+     页面小字：章节名放在窗口栏、Next 同一行
+     ======================================================= */
+  function renderEyebrows() {
+    var slots = doc.querySelectorAll("[data-eyebrow]");
+    Array.prototype.forEach.call(slots, function (el) {
+      el.textContent = C.eyebrow(el.getAttribute("data-eyebrow") || "");
+    });
+  }
+
+  /* =======================================================
      启动
      ======================================================= */
   function boot() {
     renderAll();
+    renderEyebrows();
     initLightbox();
     initCoverVideo();
     initParticles();

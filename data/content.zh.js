@@ -67,10 +67,10 @@ window.SITE = {
      入口 4 个（封面文件夹 · 目录页 · CONTACT 图标共用）
      ======================================================= */
   nav: [
-    { id: "about", label: "ABOUT ME", sub: "自我介绍 · 能力概览", href: "#about", preview: "assets/img/about/me.jpg" },
-    { id: "contents", label: "CONTENTS", sub: "个人频道 · 中国平台运营", href: "#contents", preview: "assets/img/channel/yt-1.jpg" },
-    { id: "event", label: "EVENT", sub: "演出与活动企划", href: "#event", preview: "assets/img/concert/poster.jpg" },
-    { id: "photo", label: "PHOTO", sub: "写真合集", href: "#photo", preview: "assets/img/photos/forest-1.jpg" }
+    { id: "about", label: "ABOUT ME", sub: "自我介绍 · 能力概览", href: "#about" },
+    { id: "contents", label: "CONTENTS", sub: "个人频道 · 中国平台运营", href: "#contents" },
+    { id: "event", label: "EVENT", sub: "演出与活动企划", href: "#event" },
+    { id: "photo", label: "PHOTO", sub: "写真合集", href: "#photo" }
   ],
 
   /* =======================================================
@@ -125,7 +125,7 @@ window.SITE = {
       channel2: {
         num: "CHANNEL 02",
         name: "嗨皮海恩",
-        desc: "<해피해은> 中国平台运营",
+        desc: "嗨皮海恩 · 中国平台运营",
         href: "#channel2",
         tone: "blue"
       }
@@ -220,36 +220,6 @@ window.SITE = {
               { label: "评论", value: "51" },
               { label: "收藏", value: "249" }
             ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-4.jpg",
-            fit: "contain",
-            alt: "韩剧般热血的🇰🇷大学生活",
-            title: "韩剧般热血的🇰🇷大学生活 #高丽大学 #韩国校庆",
-            href: "https://www.douyin.com/video/7642899349818761189",
-            stats: [
-              { label: "播放量", value: "230,163" },
-              { label: "点赞", value: "9,116" },
-              { label: "分享", value: "999" },
-              { label: "评论", value: "41" },
-              { label: "收藏", value: "810" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-5.jpg",
-            fit: "contain",
-            alt: "当我读懂GD在吒新歌WDA的rap歌词",
-            title: "当我读懂GD在吒新歌WDA的rap歌词！ #aespa #wda #权志龙",
-            href: "https://v.douyin.com/ro7XU88f5TA/",
-            stats: [
-              { label: "播放量", value: "530,716" },
-              { label: "点赞", value: "29,083" },
-              { label: "分享", value: "3,661" },
-              { label: "评论", value: "147" },
-              { label: "收藏", value: "1,670" }
-            ]
           }
         ]
       },
@@ -328,7 +298,7 @@ window.SITE = {
       concert: {
         num: "CONCERT",
         name: "THE Dreamers",
-        desc: "CAST：AIMERS，DIGNITY",
+        desc: ["K-POP STORY CONCERT", "CAST: AIMERS, DIGNITY"],
         href: "#concert",
         tone: "orange"
       }
@@ -346,6 +316,7 @@ window.SITE = {
       eyebrow: "EVENT / CONCERT",
       title: "THE Dreamers",
       titleAlt: "",
+      summary: ["K-POP STORY CONCERT", "CAST: AIMERS, DIGNITY"],
       tags: ["演出企划", "内容营销", "SNS 宣传"],
       meta: [
         { key: "负责", value: "演出企划 & 内容营销团队" },
@@ -374,16 +345,15 @@ window.SITE = {
         {
           type: "split",
           left: {
-            type: "cast",
-            title: "LINE UP",
-            figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers 出演阵容 — DIGNITY / AIMERS" }
-          },
-          right: {
             type: "figure",
             src: "assets/img/concert/poster.jpg",
             alt: "THE Dreamers 演出海报",
-            caption: "官方演出海报 · THE Dreamers(Presented by LEQWORKS)",
             href: "https://linktr.ee/thedreamers.show?utm_source=linktree_profile_share&ltsid=0669c44c-e554-4a8c-8f64-23ac8e69e6d6"
+          },
+          right: {
+            type: "cast",
+            title: "LINE UP",
+            figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers 出演阵容 — DIGNITY / AIMERS" }
           }
         }
       ]
@@ -402,8 +372,8 @@ window.SITE = {
       duties: {
         title: "工作内容",
         items: [
-          { key: "编辑", value: "视频剪辑、调色、补拍推进、音频处理等" },
-          { key: "账号运营", value: "频道页面管理、缩略图制作、视频标题企划等" }
+          "视频剪辑、调色、补拍推进、音频处理等",
+          "频道页面管理、缩略图制作、视频标题企划等"
         ]
       },
       sections: [
@@ -449,7 +419,7 @@ window.SITE = {
      ======================================================= */
   photo: {
     eyebrow: "PHOTO",
-    title: "Portrait Photo Book",
+    title: "Photo Book",
     groups: [
       {
         key: "retro",

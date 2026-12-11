@@ -171,35 +171,6 @@
 .cat-2 { background: #63d894; }
 .cat-3 { background: #7cadf0; }
 
-/* 轻量悬停预览：图片淡入，不做位移动画 */
-.catalog-preview {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 14px);
-  width: 132px;
-  margin-left: -66px;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-  background: #111;
-}
-
-.catalog-preview img {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
-}
-
-.catalog-folder:hover .catalog-preview,
-.catalog-folder:focus-visible .catalog-preview {
-  opacity: 1;
-  visibility: visible;
-}
-
 /* =========================================================
    HUB CARD (CONTENTS / EVENT 索引页)
    ========================================================= */
@@ -209,8 +180,6 @@
   grid-gap: 24px;
   gap: 24px;
 }
-
-.hub-grid.is-single { grid-template-columns: 1fr; max-width: 520px; }
 
 .hub-card {
   position: relative;
@@ -266,6 +235,8 @@
   color: var(--ink-soft);
 }
 
+.hub-card-desc-line { display: block; }
+
 .hub-card-green { --hub-tint: #34d35a; }
 .hub-card-blue { --hub-tint: #4a8bff; }
 .hub-card-orange { --hub-tint: #ffb84d; }
@@ -314,20 +285,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* fit: contain —— 素材原始比例完整显示，上下留白，不裁切、不放大 */
-.media-frame.is-contain { background: #f4f4f7; }
-.media-frame.is-contain img { object-fit: contain; }
-
-.media-card:hover .media-frame img,
-.media-card:focus-visible .media-frame img { transform: scale(1.07); }
-
-/* contain 帧保持原始大小，悬停不放大 */
-.media-card:hover .media-frame.is-contain img,
-.media-card:focus-visible .media-frame.is-contain img { transform: none; }
-
+/* 正文不做装饰性动效：悬停不放大缩略图 */
 .media-card:hover .media-frame,
 .media-card:focus-visible .media-frame {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
@@ -437,16 +397,6 @@
 
 .pill-arrow { font-size: 14px; margin-left: 10px; }
 
-.pill-outline {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--line);
-}
-
-.pill-outline:hover { background: rgba(0, 0, 0, 0.04); color: var(--ink); }
-
-.pill-sm { padding: 8px 14px; font-size: 12px; }
-
 /* 药丸链接（linktr.ee） */
 .bio-link { margin-top: 20px; }
 
@@ -553,6 +503,9 @@
    FIGURE / CAPTION
    ========================================================= */
 .figure { margin: 0; }
+
+/* 图片带外链时：让链接块铺满，避免行内元素留缝 */
+.figure a { display: block; }
 
 .figure img {
   width: 100%;
@@ -717,7 +670,6 @@
 @media (max-width: 900px) {
   .catalog { grid-template-columns: repeat(3, 1fr); }
   .hub-grid { grid-template-columns: 1fr; }
-  .catalog-preview { display: none; }
 }
 
 @media (max-width: 700px) {
