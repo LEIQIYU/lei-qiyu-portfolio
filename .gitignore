@@ -13,6 +13,9 @@ Thumbs.db
 *.tmp
 .cache/
 
+# 截图辅助页（tools/make_shot.py 生成，用完即弃）
+_shot*.html
+
 # Build artifacts (none here — pure static — but defensive)
 node_modules/
 dist/

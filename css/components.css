@@ -167,9 +167,9 @@
 }
 
 /* 目录色与封面文件夹同源：CONTENTS 橙 / EVENT 绿 / PHOTO 蓝 */
-.cat-1 { background: #ffd0a1; }
-.cat-2 { background: #a8e6c9; }
-.cat-3 { background: #b6d4f5; }
+.cat-1 { background: #f7b45c; }
+.cat-2 { background: #63d894; }
+.cat-3 { background: #7cadf0; }
 
 /* 轻量悬停预览：图片淡入，不做位移动画 */
 .catalog-preview {
@@ -317,8 +317,16 @@
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* fit: contain —— 素材原始比例完整显示，上下留白，不裁切、不放大 */
+.media-frame.is-contain { background: #f4f4f7; }
+.media-frame.is-contain img { object-fit: contain; }
+
 .media-card:hover .media-frame img,
 .media-card:focus-visible .media-frame img { transform: scale(1.07); }
+
+/* contain 帧保持原始大小，悬停不放大 */
+.media-card:hover .media-frame.is-contain img,
+.media-card:focus-visible .media-frame.is-contain img { transform: none; }
 
 .media-card:hover .media-frame,
 .media-card:focus-visible .media-frame {

@@ -131,6 +131,8 @@
   function blockMedia(b) {
     var portrait = b.ratio === "portrait";
     var cls = portrait ? "is-portrait" : "is-landscape";
+    /* fit: "contain" —— 素材本身比例与框不一致时完整显示，不裁切 */
+    if (b.fit === "contain") cls += " is-contain";
     var card =
       '<a class="media-card' + (b.embed ? " has-embed" : "") + '" href="' + esc(b.href) + '"' +
       ' target="_blank" rel="noopener"' +
@@ -187,17 +189,20 @@
         '<img src="' + esc(b.figure.src) + '" alt="' + esc(b.figure.alt || "") + '" loading="lazy" decoding="async" />' +
         "</figure>";
     }
-    html += '<ul class="cast-list">';
-    (b.items || []).forEach(function (it) {
-      html +=
-        "<li>" +
-        '<span class="cast-name">' + esc(it.name) +
-        (it.alias ? "<em>" + esc(it.alias) + "</em>" : "") +
-        "</span>" +
-        '<span class="cast-desc">' + esc(it.desc || "") + "</span>" +
-        "</li>";
-    });
-    html += "</ul>";
+    var items = b.items || [];
+    if (items.length) {
+      html += '<ul class="cast-list">';
+      items.forEach(function (it) {
+        html +=
+          "<li>" +
+          '<span class="cast-name">' + esc(it.name) +
+          (it.alias ? "<em>" + esc(it.alias) + "</em>" : "") +
+          "</span>" +
+          '<span class="cast-desc">' + esc(it.desc || "") + "</span>" +
+          "</li>";
+      });
+      html += "</ul>";
+    }
     if (b.note) html += '<p class="cast-note">' + esc(b.note) + "</p>";
     return html;
   }
@@ -274,10 +279,6 @@
     var panel = (a.panels || []).filter(function (p) { return p.lang === lang(); })[0] ||
       (a.panels || [])[0] || { text: "", cta: "", ctaHref: "#index" };
 
-    var versions = (roles && roles.versions) || {};
-    var cfg = versions[role] || {};
-    var hero = cfg.hero || {};
-
     var facts = (a.facts || []).map(function (f) {
       return (
         "<li>" +
@@ -297,9 +298,8 @@
       '<span class="about-role-label">' + esc(ui("workDirection", "Work Direction")) + "</span>" +
       roleSwitch(role, roles) +
       "</div>" +
-      (hero.intro ? '<p class="about-role-intro">' + esc(hero.intro) + "</p>" : "") +
-      '<ul class="chips about-chips">' + (a.chips || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
       (facts ? '<ul class="about-facts">' + facts + "</ul>" : "") +
+      '<ul class="chips about-chips">' + (a.chips || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
       "</div></div>" +
       (panel.cta
         ? '<div class="about-cta-row"><a class="about-cta" href="' + esc(panel.ctaHref || "#index") + '">' + esc(panel.cta) + "</a></div>"
@@ -338,8 +338,9 @@
   function channel1(c) {
     var cols = (c.columns || []).map(function (col) {
       var blocks = (col.blocks || []).map(function (b) {
+        var html;
         if (b.type === "media") {
-          return blockMedia({
+          html = blockMedia({
             poster: b.poster,
             alt: b.alt,
             title: b.title,
@@ -347,10 +348,15 @@
             href: b.href,
             embed: b.embed,
             stats: b.stats,
-            ratio: col.key === "short" ? "portrait" : "landscape"
+            /* 栏位决定默认画幅，单条可用 ratio / fit 覆盖 */
+            ratio: b.ratio || (col.key === "short" ? "portrait" : "landscape"),
+            fit: b.fit
           });
+        } else {
+          html = renderBlock(b);
         }
-        return renderBlock(b);
+        /* 每个内容块各自成组：缩略图与"打开原链接"不能被 grid 拆到不同格子 */
+        return '<div class="panel-block">' + html + "</div>";
       }).join("");
 
       return (
@@ -370,35 +376,12 @@
       );
     }).join("");
 
-    var stats = (c.analytics && c.analytics.stats || []).map(function (s) {
-      return (
-        "<li>" +
-        '<span class="stat-num">' + esc(s.num) +
-        (s.unit ? '<span class="stat-unit">' + esc(s.unit) + "</span>" : "") +
-        "</span>" +
-        '<span class="stat-label">' + esc(s.label) + "</span>" +
-        "</li>"
-      );
-    }).join("");
-
-    var analytics = c.analytics
-      ? (
-        '<section class="ch01-analytics">' +
-        '<div class="ch01-analytics-head">' +
-        "<h2>" + esc(c.analytics.title) + "<span>" + esc(c.analytics.sub || "") + "</span></h2>" +
-        "</div>" +
-        '<ul class="ch01-stats">' + stats + "</ul>" +
-        "</section>"
-      )
-      : "";
-
     return (
       '<p class="page-eyebrow">' + esc(c.eyebrow || "") + "</p>" +
       '<h1 class="page-title">' + esc(c.title) + "</h1>" +
       '<p class="section-lead">' + esc(c.lead || "") + "</p>" +
       (meta ? '<ul class="meta-list ch01-meta">' + meta + "</ul>" : "") +
-      '<div class="ch01-grid">' + cols + "</div>" +
-      analytics
+      '<div class="ch01-grid">' + cols + "</div>"
     );
   }
 
@@ -415,7 +398,7 @@
       );
     }).join("");
 
-    /* 工作内容（업무 설명）：整条列出，不加解释 */
+    /* 工作内容（업무 설명）：小标题 + 单栏正文，不做左右分栏 */
     var duties = "";
     if (p.duties && (p.duties.items || []).length) {
       var items = p.duties.items.map(function (it) {
@@ -437,12 +420,25 @@
     }
 
     var sections = (p.sections || []).map(function (s) {
+      /* 左右两栏 / 每一格都必须各自包一层容器：
+         否则标题、图、名单会各自变成 grid item 落到不同格子（版式错乱 + 大片留白） */
       if (s.type === "split") {
-        return '<div class="split">' + renderBlock(s.left) + renderBlock(s.right) + "</div>";
+        return (
+          '<div class="split">' +
+          '<div class="split-col">' + renderBlock(s.left) + "</div>" +
+          '<div class="split-col">' + renderBlock(s.right) + "</div>" +
+          "</div>"
+        );
       }
       if (s.type === "grid") {
         var cols = s.items && s.items.length === 3 ? "grid-3" : "grid-2";
-        return '<div class="' + cols + '">' + (s.items || []).map(renderBlock).join("") + "</div>";
+        return (
+          '<div class="' + cols + '">' +
+          (s.items || []).map(function (it) {
+            return '<div class="grid-col">' + renderBlock(it) + "</div>";
+          }).join("") +
+          "</div>"
+        );
       }
       return "";
     }).join("");
@@ -511,7 +507,7 @@
   }
 
   /* ---- CONTACT ---- */
-  function contact(c, order) {
+  function contact(c) {
     var copyLabel = ui("copy", "Copy");
     var items = (c.items || []).map(function (it) {
       return (
@@ -523,7 +519,10 @@
       );
     }).join("");
 
-    var navIds = order && order.length ? order : (S.nav || []).map(function (n) { return n.id; });
+    /* 页脚小文件夹从左到右的顺序：由内容层 ui.folderOrder 决定 */
+    var navIds = (S.ui && S.ui.folderOrder && S.ui.folderOrder.length)
+      ? S.ui.folderOrder
+      : ["about", "contents", "event", "photo"];
     var folders = navIds.map(function (id) {
       var n = null;
       (S.nav || []).forEach(function (x) { if (x.id === id) n = x; });
@@ -571,26 +570,14 @@
       );
     }).join("");
 
-    var anchors = ids.map(function (id, i) {
-      var n = byId[id];
-      var num = (i + 1 < 10 ? "0" : "") + (i + 1);
-      return n ? '<a href="' + esc(n.href) + '">' + num + " " + esc(n.label) + "</a>" : "";
-    }).join("");
-
-    var total = ids.length;
-    var year = ui("catalogYear", "2026");
-
-    return {
-      title:
-        '<h1 class="index-title">' +
-        '<span class="index-title-main">' + esc(ui("catalogTitle", "Catalog")) + "</span>" +
-        "</h1>" +
-        '<p class="index-label">' + esc(ui("catalogLabel", "作品目录")) + "</p>" +
-        '<div class="catalog">' + folders + "</div>" +
-        '<div class="index-footer"><span>LEI QIYU · PORTFOLIO ' + esc(year) + "</span>" +
-        '<span class="index-pager">01 / ' + (total < 10 ? "0" + total : total) + "</span></div>",
-      anchors: anchors
-    };
+    return (
+      '<h1 class="index-title">' +
+      '<span class="index-title-main">' + esc(ui("catalogTitle", "Catalog")) + "</span>" +
+      "</h1>" +
+      '<p class="index-label">' + esc(ui("catalogLabel", "作品目录")) + "</p>" +
+      '<div class="catalog">' + folders + "</div>" +
+      '<div class="index-footer"><span>LEI QIYU · PORTFOLIO</span></div>'
+    );
   }
 
   global.Components = {

@@ -123,10 +123,8 @@
   function renderRoleParts() {
     var order = navOrder();
     setHTML("#coverFolders", C.coverFolders(order));
-    var cat = C.catalog();
-    setHTML("#indexContent", cat.title);
-    setHTML("#indexAnchors", cat.anchors);
-    setHTML("#contactContent", C.contact(S.contact, order));
+    setHTML("#indexContent", C.catalog());
+    setHTML("#contactContent", C.contact(S.contact));
   }
 
   function renderAbout() {

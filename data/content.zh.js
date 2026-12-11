@@ -30,14 +30,14 @@ window.SITE = {
   ui: {
     catalogLabel: "作品目录",
     catalogTitle: "Catalog",
-    catalogYear: "2026",
     workDirection: "工作方向",
     dutiesTitle: "工作内容",
     copy: "复制",
     copied: "已复制",
     copyFail: "复制失败，请手动选中复制",
     close: "关闭",
-    openExternal: "打开原链接"
+    openExternal: "打开原链接",
+    folderOrder: ["about", "contents", "event", "photo"]
   },
 
   /* =======================================================
@@ -48,9 +48,6 @@ window.SITE = {
     versions: {
       planning: {
         label: "公演企划 · SNS 运营",
-        hero: {
-          intro: "首尔常驻 · 中韩英三语 · 从内容生产线到演出现场都能接。"
-        },
         navOrder: ["contents", "event", "photo", "about"],
         contentsOrder: ["channel1", "channel2"],
         eventOrder: ["concert"],
@@ -58,9 +55,6 @@ window.SITE = {
       },
       sns: {
         label: "SNS 运营 · 内容制作",
-        hero: {
-          intro: "首尔常驻 · 中韩英三语 · YouTube / 小红书 / 抖音 / Bilibili 同步运营。"
-        },
         navOrder: ["contents", "photo", "about", "event"],
         contentsOrder: ["channel1", "channel2"],
         eventOrder: ["concert"],
@@ -130,7 +124,7 @@ window.SITE = {
       },
       channel2: {
         num: "CHANNEL 02",
-        name: "《嗨皮海恩》",
+        name: "嗨皮海恩",
         desc: "<해피해은> 中国平台运营",
         href: "#channel2",
         tone: "blue"
@@ -230,6 +224,7 @@ window.SITE = {
           {
             type: "media",
             poster: "assets/img/channel/dy-4.jpg",
+            fit: "contain",
             alt: "韩剧般热血的🇰🇷大学生活",
             title: "韩剧般热血的🇰🇷大学生活 #高丽大学 #韩国校庆",
             href: "https://www.douyin.com/video/7642899349818761189",
@@ -244,6 +239,7 @@ window.SITE = {
           {
             type: "media",
             poster: "assets/img/channel/dy-5.jpg",
+            fit: "contain",
             alt: "当我读懂GD在吒新歌WDA的rap歌词",
             title: "当我读懂GD在吒新歌WDA的rap歌词！ #aespa #wda #权志龙",
             href: "https://v.douyin.com/ro7XU88f5TA/",
@@ -267,7 +263,16 @@ window.SITE = {
             alt: "Living alone in Seoul",
             title: "Living alone in Seoul｜room tour",
             href: "https://youtu.be/Qlp0CXD1NWE",
-            embed: "Qlp0CXD1NWE"
+            embed: "Qlp0CXD1NWE",
+            stats: [
+              { label: "播放量", value: "30,832" },
+              { label: "点赞", value: "1,733" },
+              { label: "视频时长", value: "10:34" },
+              { label: "观看时长", value: "986.5 小时" },
+              { label: "订阅增长", value: "1,271" },
+              { label: "缩略图曝光", value: "594,617" },
+              { label: "缩略图点击率", value: "3.9%" }
+            ]
           },
           {
             type: "media",
@@ -275,7 +280,12 @@ window.SITE = {
             alt: "Living Alone Diary",
             title: "Living Alone Diary｜self-care",
             href: "https://youtu.be/F6EyYGLiOUA",
-            embed: "F6EyYGLiOUA"
+            embed: "F6EyYGLiOUA",
+            stats: [
+              { label: "播放量", value: "2,455" },
+              { label: "点赞", value: "193" },
+              { label: "视频时长", value: "14:16" }
+            ]
           },
           {
             type: "media",
@@ -283,7 +293,12 @@ window.SITE = {
             alt: "KoR VLOG",
             title: "KoR VLOG｜date with me",
             href: "https://www.youtube.com/watch?v=eMHE3sdVcBU",
-            embed: "eMHE3sdVcBU"
+            embed: "eMHE3sdVcBU",
+            stats: [
+              { label: "播放量", value: "1,489" },
+              { label: "点赞", value: "100" },
+              { label: "视频时长", value: "12:13" }
+            ]
           },
           {
             type: "media",
@@ -291,22 +306,16 @@ window.SITE = {
             alt: "Vlog back to school",
             title: "Vlog｜back to school…moving on",
             href: "https://www.youtube.com/watch?v=3yWtm9xEwsw",
-            embed: "3yWtm9xEwsw"
+            embed: "3yWtm9xEwsw",
+            stats: [
+              { label: "播放量", value: "1,415" },
+              { label: "点赞", value: "77" },
+              { label: "视频时长", value: "7:14" }
+            ]
           }
         ]
       }
-    ],
-    analytics: {
-      title: "代表作《Living alone in Seoul》后台数据",
-      sub: "YOUTUBE ANALYTICS",
-      stats: [
-        { num: "30,832", label: "播放次数" },
-        { num: "986.5", unit: " 小时", label: "观看时长" },
-        { num: "1,271", label: "订阅增长" },
-        { num: "594,617", label: "缩略图曝光" },
-        { num: "3.9", unit: "%", label: "缩略图点击率" }
-      ]
-    }
+    ]
   },
 
   /* =======================================================
@@ -314,12 +323,12 @@ window.SITE = {
      ======================================================= */
   event: {
     title: "EVENT",
-    lead: "演出企划 & 内容营销 —— 把日程、场次与出演信息结构化，并管理宣传节奏。",
+    lead: "演出企划 & 内容营销",
     projects: {
       concert: {
         num: "CONCERT",
         name: "THE Dreamers",
-        desc: "K-POP STORY CONCERT —— 13 场，每周六 19:00。以演出企划与内容营销团队身份参与。",
+        desc: "CAST：AIMERS，DIGNITY",
         href: "#concert",
         tone: "orange"
       }
@@ -365,49 +374,16 @@ window.SITE = {
         {
           type: "split",
           left: {
+            type: "cast",
+            title: "LINE UP",
+            figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers 出演阵容 — DIGNITY / AIMERS" }
+          },
+          right: {
             type: "figure",
             src: "assets/img/concert/poster.jpg",
             alt: "THE Dreamers 演出海报",
-            caption: "官方演出海报 · THE Dreamers(Presented by LEQWORKS)"
-          },
-          right: {
-            type: "stack",
-            items: [
-              {
-                type: "embed",
-                label: "TICKETS & INFO",
-                host: "linktr.ee / thedreamers.show",
-                href: "https://linktr.ee/thedreamers.show?utm_source=linktree_profile_share&ltsid=0669c44c-e554-4a8c-8f64-23ac8e69e6d6",
-                note: "官方 Linktree：票务渠道、演出申请与联系方式集中在一页。"
-              },
-              {
-                type: "list",
-                title: "TICKETS",
-                items: [
-                  { label: "Domestic", value: "NOL 票务 · Naver 预约 · Coupang" },
-                  { label: "Global", value: "KKday · Trip.com" },
-                  { label: "Pre-show", value: "Application Form（提前申请）" }
-                ]
-              },
-              {
-                type: "cast",
-                title: "LINE UP",
-                figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers 出演阵容 — DIGNITY / AIMERS" },
-                items: [
-                  {
-                    name: "디그니티",
-                    alias: "DIGNITY",
-                    desc: "2024 年 7 月出道 · 官方粉丝名‘티어(TYer)’"
-                  },
-                  {
-                    name: "에이미스",
-                    alias: "AIMERS",
-                    desc: "2022 年 11 月出道 · 官方粉丝名‘에이미밍(AIMING)’"
-                  }
-                ],
-                note: "※ 出演组合每场不同。购买当日请务必确认 setlist。"
-              }
-            ]
+            caption: "官方演出海报 · THE Dreamers(Presented by LEQWORKS)",
+            href: "https://linktr.ee/thedreamers.show?utm_source=linktree_profile_share&ltsid=0669c44c-e554-4a8c-8f64-23ac8e69e6d6"
           }
         }
       ]
@@ -416,7 +392,7 @@ window.SITE = {
       id: "channel2",
       kind: "content",
       eyebrow: "CONTENTS / CHANNEL 02",
-      title: "<嗨皮海恩>",
+      title: "嗨皮海恩",
       titleAlt: "",
       tags: ["中文本地化", "内容剪辑", "账号运营"],
       meta: [
@@ -491,7 +467,7 @@ window.SITE = {
       },
       {
         key: "silk",
-        name: "Silk & Classic",
+        name: "Forest Cool Tone",
         cover: "assets/img/photos/silk-1.jpg",
         photos: [
           "assets/img/photos/silk-1.jpg",
@@ -504,7 +480,7 @@ window.SITE = {
       },
       {
         key: "midnight",
-        name: "Midnight Romance",
+        name: "Gothic",
         cover: "assets/img/photos/midnight-1.jpg",
         photos: [
           "assets/img/photos/midnight-1.jpg",
@@ -517,7 +493,7 @@ window.SITE = {
       },
       {
         key: "friends",
-        name: "Friends",
+        name: "Film Cinematic",
         cover: "assets/img/photos/friends-1.jpg",
         photos: [
           "assets/img/photos/friends-1.jpg",
@@ -530,7 +506,7 @@ window.SITE = {
       },
       {
         key: "forest",
-        name: "White Horse in the Forest",
+        name: "Dreamy",
         cover: "assets/img/photos/forest-1.jpg",
         photos: [
           "assets/img/photos/forest-1.jpg",
@@ -543,7 +519,7 @@ window.SITE = {
       },
       {
         key: "swing",
-        name: "Swing in the Meadow",
+        name: "Minimalist",
         cover: "assets/img/photos/swing-1.jpg",
         photos: ["assets/img/photos/swing-1.jpg"]
       }

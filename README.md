@@ -39,7 +39,8 @@ portfolio/
 │   └── video/cover.mp4   #  首屏视频
 │
 └── tools/
-    └── check_content.py  # 内容校验：语法 / 中韩结构比对 / 素材路径存在性
+    ├── check_content.py  # 内容校验：语法 / 中韩结构比对 / 素材路径存在性
+    └── make_shot.py      # 截图辅助：生成单 section 的 _shot.*.html，验收后删掉
 ```
 
 **依赖方向是单向的**：`data → components → app → 页面`。
@@ -69,7 +70,7 @@ portfolio/
 | `title` / `titleAlt` / `summary` | 标题、副标题、一句话摘要 |
 | `tags` | 顶部标签 |
 | `meta[]` | 期间 / 负责 / 场地等键值表（`key` / `value` / `note`，`href` 可选，会渲染成外链） |
-| `duties.{title,items}` | 职责说明；`items` 可以是纯字符串，也可以是 `{key, value}` 键值对 |
+| `duties.{title,items}` | 职责说明；`items` 可以是纯字符串，也可以是 `{key, value}` 键值对。渲染为「小标题 + 单栏正文」 |
 | `sections[]` | 正文：`split`（左右分栏）或 `grid`（2–3 栏） |
 
 ### 切换岗位版本
@@ -80,27 +81,35 @@ portfolio/
 | 字段 | 作用 |
 | --- | --- |
 | `label` | 按钮上的版本名 |
-| `hero.intro` | ABOUT 页的介绍段落（随版本变化） |
 | `navOrder` | 封面文件夹与目录页的排列顺序 |
 | `contentsOrder` | CONTENTS 页卡片顺序 |
 | `eventOrder` | EVENT 页卡片顺序 |
 | `focus` | 该版本要重点展示的项目（卡片底色更实） |
 
 切换方式：`index.html?role=planning` / `index.html?role=sns`（默认 `roles.default`），
-页内点击按钮即可切换，**不刷新页面**；切换后 ABOUT 介绍与 CONTENTS / EVENT 卡片顺序同步更新。
+页内点击按钮即可切换，**不刷新页面**；切换后 CONTENTS / EVENT 卡片顺序同步更新。
 
 ### 内容块类型（`sections[].items[]` / `channel1.columns[].blocks[]`）
 
 `image` · `figure` · `heading` · `link` · `list` · `tags` · `media` · `embed` · `cast` · `note` · `stack`
 
 - `list` 支持 `tone: "platform"`，条目形如 `{name, stats[]}` → 渲染成六平台数据表；
-- `media` 支持 `stats[]`（`{label, value}`）→ 在缩略图旁渲染播放 / 点赞 / 分享 / 评论 / 收藏；
+- `media` 支持：
+  - `stats[]`（`{label, value}`）→ 在缩略图下方罗列播放量 / 点赞 / 视频时长等数据；
+  - `ratio`（`portrait` / `landscape`）→ 单条覆盖该栏的默认画幅；
+  - `fit: "contain"` → 素材按原始比例完整显示、不裁切、不悬停放大（上下留白）；
+- `cast` 不写 `items` 时只出标题 + 图片，不输出空的名单列表；
+- `figure` / `image` 带 `href` 时图片本身变成外链；
 - 新增类型只需在 `js/components.js` 里加一个 `blockXxx()`，再在数据里用 `type` 指定。
+
+> ⚠️ `split` / `grid` 是 CSS grid：**一个内容块必须整体占据一个格子**。
+> 组件层已经给每栏、每格套了 `.split-col` / `.grid-col` 容器，
+> 新增块类型时不要再往 `split` / `grid` 里直接塞多个根元素，否则会被拆散到不同格子。
 
 ### CHANNEL 01 的三栏结构
 
-`channel1.columns[]` 固定三栏：`platform` / `short` / `long`，
-外加 `channel1.analytics`（代表作后台数据）。
+`channel1.columns[]` 固定三栏：`platform` / `short` / `long`。
+每条视频的数据统一写在对应 `media.stats[]` 里 —— 没有独立的「代表作后台数据」板块。
 
 ---
 
@@ -152,6 +161,19 @@ python3 tools/check_content.py
 
 会检查：内容文件语法 → 中/韩键路径与数组长度逐条比对 → 所有 `assets/…` 路径是否真实存在 → 语言开关是否互指。
 
+### 截图验收（可选）
+
+整站是单页多 section，headless 截图滚动后不重绘，容易截到空白页。
+`tools/make_shot.py` 会生成 `_shot.zh.html` / `_shot.ko.html`：
+与正式页同结构，但只显示 URL hash 指向的那一个 section，视口固定 1440×900。
+
+```bash
+python3 tools/make_shot.py
+# 然后对 http://127.0.0.1:8765/_shot.zh.html#channel1 截图
+```
+
+生成物已在 `.gitignore` 里，用完删掉即可。
+
 ---
 
 ## 六、发布
@@ -171,7 +193,9 @@ python3 tools/check_content.py
 | `v7-live-legacy` | 线上原版（16:9 构图基准） |
 | `v8-job-portfolio` | 求职导向首版 |
 | `v9-content-layer` | 四层分离（内容层落地） |
-| `v10-pre-restructure` | 本轮改版前的快照 |
+| `v10-pre-restructure` | v7 构图回退前的快照 |
+| `v11-restyle` | v7 构图回退 + 简历重写（中韩同步） |
+| `v12-job-focus` | 求职导向第三轮：目录简化 / 数据下沉到条目 / 演出页重排 / 分栏修正 |
 
 ---
 

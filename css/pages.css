@@ -235,14 +235,6 @@
 .role-switch a:hover { color: var(--ink); }
 .role-switch a.is-active:hover { color: #fff; }
 
-.about-role-intro {
-  margin-top: 18px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--ink-soft);
-  font-family: var(--font-serif);
-}
-
 .about-chips { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
 
 .about-facts { margin-top: 26px; }
@@ -304,42 +296,6 @@
 
 .index-chrome { background: #fff; }
 
-.index-chrome-title {
-  position: absolute;
-  top: 50%;
-  left: 96px;
-  transform: translateY(calc(-50% - 18px));
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--ink-mute);
-  text-transform: uppercase;
-  user-select: none;
-}
-
-.index-anchors {
-  position: absolute;
-  top: 50%;
-  right: 22px;
-  transform: translateY(calc(-50% - 18px));
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.index-anchors a {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--ink-mute);
-  padding: 4px 8px;
-  border-radius: 6px;
-  margin-left: 10px;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.index-anchors a:hover { color: var(--ink); background: rgba(0, 0, 0, 0.05); }
-
 .index-content { padding: 56px 56px 40px; max-width: var(--frame-max-w); margin: 0 auto; }
 
 .index-title {
@@ -398,8 +354,6 @@
 .index-round:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); }
 
 @media (max-width: 900px) {
-  .index-anchors { display: none; }
-  .index-chrome-title { left: 78px; }
   .index-content { padding: 34px 24px 30px; }
   .index-footer { margin-top: 40px; }
 }
@@ -463,7 +417,10 @@
 .folder-panel.is-short .folder-panel-tab { background: #ffb84d; }
 .folder-panel.is-long .folder-panel-tab { background: #4a8bff; }
 
-.folder-panel-body .media-card:last-child { margin-bottom: 0; }
+/* 栏内每个内容块各自成组，避免 grid 拆分缩略图与外链入口 */
+.panel-block { min-width: 0; }
+
+.folder-panel-body .panel-block:last-child .media-card { margin-bottom: 0; }
 
 /* 栏内小标题 */
 .block-heading { margin-bottom: 16px; }
@@ -536,33 +493,6 @@
 }
 
 /* 데이터 복기 */
-.ch01-analytics {
-  margin-top: 56px;
-  padding: 32px 34px 28px;
-  border-radius: 16px;
-  background: #14141a;
-  color: #fff;
-}
-
-.ch01-analytics-head { margin-bottom: 24px; }
-
-.ch01-analytics-head h2 { font-size: 20px; font-weight: 700; }
-.ch01-analytics-head h2 span { font-size: 11px; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.45); margin-left: 12px; }
-
-.ch01-stats {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-gap: 18px;
-  gap: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  padding-top: 22px;
-}
-
-.ch01-stats li { display: block; }
-.stat-num { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.stat-unit { font-size: 0.5em; font-weight: 600; letter-spacing: 0; margin-left: 2px; }
-.stat-label { display: block; font-size: 11.5px; color: rgba(255, 255, 255, 0.5); margin-top: 4px; }
-
 @media (max-width: 1100px) {
   .ch01-grid { grid-template-columns: 1fr 1fr; }
   .ch01-panel-long { grid-column: 1 / -1; }
@@ -576,7 +506,6 @@
 }
 
 @media (max-width: 900px) {
-  .ch01-stats { grid-template-columns: repeat(2, 1fr); }
   .folder-panel-body { max-height: 520px; }
 }
 
@@ -631,6 +560,10 @@
 
 .split.stack-sm { grid-template-columns: 1fr; }
 
+/* 每栏 / 每一格的容器：保证一个内容块整体占据一个格子 */
+.split-col,
+.grid-col { min-width: 0; }
+
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -658,25 +591,26 @@
 /* 업무 설명 / 工作内容 */
 .duties { margin: 32px 0 36px; }
 
+/* 单栏正文：标签作为行内引导词，不再左右分栏 */
 .duty-list li {
-  display: flex;
-  align-items: baseline;
-  padding: 11px 0;
+  padding: 9px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .duty-list .duty-key {
-  flex: 0 0 132px;
+  display: inline;
   font-family: var(--font-serif);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-right: 8px;
 }
+
+.duty-list .duty-key::after { content: " ·"; color: var(--ink-mute); }
 
 .duty-list .duty-val,
 .duty-list .duty-text {
-  flex: 1 1 auto;
   font-size: 14.5px;
   line-height: 1.8;
   color: var(--ink-soft);
@@ -737,7 +671,6 @@
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; gap: 28px; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .duty-list .duty-key { flex-basis: 104px; }
 }
 
 /* =========================================================
