@@ -5,7 +5,7 @@
 
 - 中文站：`index.html`
 - 韩文站：`index.ko.html`
-- 无构建步骤：纯 HTML + CSS + 原生 JavaScript
+- 无构建步骤：纯 HTML + CSS + 原生 JavaScript，`file://` 双击也能直接打开
 
 ---
 
@@ -32,9 +32,9 @@ portfolio/
 ├── assets/
 │   ├── img/
 │   │   ├── about/        #  头像
-│   │   ├── channel/      #  频道封面（抖音竖版 / YouTube 横版 / linktree 截图）
+│   │   ├── channel/      #  频道封面（抖音竖版 dy-1~5 / YouTube 横版 yt-1~3 / B 站封面）
 │   │   ├── concert/      #  演出海报 / CAST
-│   │   ├── project/      #  项目素材（短片海报、职员表、B 站封面）
+│   │   ├── project/      #  项目素材（B 站封面、票务、职员表）
 │   │   └── photos/       #  写真 6 组
 │   └── video/cover.mp4   #  首屏视频
 │
@@ -45,6 +45,11 @@ portfolio/
 **依赖方向是单向的**：`data → components → app → 页面`。
 组件与行为层永远不写死文案，一律从 `data/content.*.js` 取。
 
+### 页面顺序（两站一致）
+
+`封面` → `ABOUT ME` → `Catalog` → `CONTENTS` → `CHANNEL 01` → `CHANNEL 02` →
+`EVENT` → `CONCERT` → `PHOTO` → `MY SKILL` → `CONTACT ME`
+
 ---
 
 ## 二、怎么加内容（不用改页面代码）
@@ -53,34 +58,49 @@ portfolio/
 
 1. 把素材放进 `assets/img/project/`（或对应目录）；
 2. 在 `data/content.zh.js` 的 `projects[]` 里加一条（韩文版 `content.ko.js` 同步加一条）；
-3. 完事。页面、样式、交互全部自动生效。
+3. 在 `contents.projects` / `event.projects` 里登记它的 `id`；
+4. 完事。页面、样式、交互全部自动生效。
 
 `projects[]` 一条数据的字段：
 
 | 字段 | 作用 |
 | --- | --- |
-| `id` / `kind` / `eyebrow` | 标识与页眉小字 |
+| `id` / `kind` / `eyebrow` | 标识与页眉小字（`kind`：`content` / `event`） |
 | `title` / `titleAlt` / `summary` | 标题、副标题、一句话摘要 |
 | `tags` | 顶部标签 |
-| `meta[]` | 期间 / 担当 / 场所等键值表（`href` 可选，会渲染成外链） |
-| `case.{background,role,approach,result}` | 项目背景 / 个人职责 / 解决方案 / 结果 四段 |
+| `meta[]` | 期间 / 负责 / 场地等键值表（`key` / `value` / `note`，`href` 可选，会渲染成外链） |
+| `duties.{title,items}` | 职责说明；`items` 可以是纯字符串，也可以是 `{key, value}` 键值对 |
 | `sections[]` | 正文：`split`（左右分栏）或 `grid`（2–3 栏） |
-| `award` | 获奖等补充说明 |
 
 ### 切换岗位版本
 
-`data/content.*.js` → `roles.versions.{planning,sns}` 控制：
+岗位切换按钮放在 **ABOUT ME 页**（「工作方向 / 작업 방향」标签下的两枚胶囊按钮），
+数据在 `data/content.*.js` → `roles.versions.{planning,sns}` 控制：
 
-- `hero`：首屏定位文案（kicker / tagline / intro）
-- `navOrder`：首页文件夹与目录页的排列顺序
-- `label`：切换按钮上的版本名
+| 字段 | 作用 |
+| --- | --- |
+| `label` | 按钮上的版本名 |
+| `hero.intro` | ABOUT 页的介绍段落（随版本变化） |
+| `navOrder` | 封面文件夹与目录页的排列顺序 |
+| `contentsOrder` | CONTENTS 页卡片顺序 |
+| `eventOrder` | EVENT 页卡片顺序 |
+| `focus` | 该版本要重点展示的项目（卡片底色更实） |
 
-切换方式：`index.html?role=planning` / `index.html?role=sns`，页面内点击首屏的版本按钮即可切换，**不刷新页面**。
+切换方式：`index.html?role=planning` / `index.html?role=sns`（默认 `roles.default`），
+页内点击按钮即可切换，**不刷新页面**；切换后 ABOUT 介绍与 CONTENTS / EVENT 卡片顺序同步更新。
 
 ### 内容块类型（`sections[].items[]` / `channel1.columns[].blocks[]`）
 
-`image` · `figure` · `link` · `list` · `tags` · `media` · `embed` · `cast` · `note` · `stack`
-—— 新增类型只需在 `js/components.js` 里加一个 `blockXxx()`，再在数据里用 `type` 指定。
+`image` · `figure` · `heading` · `link` · `list` · `tags` · `media` · `embed` · `cast` · `note` · `stack`
+
+- `list` 支持 `tone: "platform"`，条目形如 `{name, stats[]}` → 渲染成六平台数据表；
+- `media` 支持 `stats[]`（`{label, value}`）→ 在缩略图旁渲染播放 / 点赞 / 分享 / 评论 / 收藏；
+- 新增类型只需在 `js/components.js` 里加一个 `blockXxx()`，再在数据里用 `type` 指定。
+
+### CHANNEL 01 的三栏结构
+
+`channel1.columns[]` 固定三栏：`platform` / `short` / `long`，
+外加 `channel1.analytics`（代表作后台数据）。
 
 ---
 
@@ -95,6 +115,7 @@ portfolio/
 | 窄屏入口 | 视频卡下方常驻「打开原链接 ↗」，窄屏（≤700px）不内嵌，直接走外链 |
 | 一键复制 | `navigator.clipboard` → `document.execCommand('copy')` → 选中文本提示手动复制，三级回退 |
 | 小工具嵌入 | linktr.ee 返回 `X-Frame-Options: SAMEORIGIN`，无法 iframe 嵌套，改为外链药丸卡片 |
+| 封面构图 | 16:9 纯窗口框 + 4 个散落文件夹，不放任何文案区 |
 
 ---
 
@@ -140,6 +161,17 @@ python3 tools/check_content.py
 - 备选：Vercel
 
 发布前请先本地预览确认。
+
+---
+
+## 七、版本回退点
+
+| Tag | 说明 |
+| --- | --- |
+| `v7-live-legacy` | 线上原版（16:9 构图基准） |
+| `v8-job-portfolio` | 求职导向首版 |
+| `v9-content-layer` | 四层分离（内容层落地） |
+| `v10-pre-restructure` | 本轮改版前的快照 |
 
 ---
 

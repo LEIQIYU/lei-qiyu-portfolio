@@ -32,11 +32,6 @@
     return u[key] !== undefined && u[key] !== null ? u[key] : fallback;
   }
 
-  function uiCase(key, fallback) {
-    var c = (S && S.ui && S.ui.caseLabels) || {};
-    return c[key] !== undefined && c[key] !== null ? c[key] : fallback;
-  }
-
   /* =======================================================
      通用内容块
      ======================================================= */
@@ -61,6 +56,16 @@
     return blockImage(b);
   }
 
+  /* 区块小标题（标题 + 说明），用于栏内分区 */
+  function blockHeading(b) {
+    return (
+      '<div class="block-heading">' +
+      '<h2 class="block-heading-title">' + esc(b.title || "") + "</h2>" +
+      (b.sub ? '<p class="block-heading-sub">' + esc(b.sub) + "</p>" : "") +
+      "</div>"
+    );
+  }
+
   /* 链接药丸（linktr.ee 等） */
   function blockLink(b) {
     return (
@@ -75,30 +80,42 @@
     );
   }
 
-  /* 键值列表（平台数据、票务渠道等）
-     两种数据形状都支持：
-       平台型  { name, handle, stat }
-       票务型  { label, value, note } */
-  function blockList(b) {
-    var platform = b.tone === "platform";
-    var html = "";
-    if (b.title) html += '<h2 class="block-title">' + esc(b.title) + "</h2>";
-    html += '<ul class="' + (platform ? "platform-list" : "ticket-list") + '">';
+  /* 平台数据表：两列 —— 平台名 / 数据（粉丝数、点赞数等） */
+  function platformTable(b) {
+    var html = '<ul class="platform-list">';
     (b.items || []).forEach(function (it) {
-      var name = it.label !== undefined ? it.label : it.name;
-      var value = it.value !== undefined ? it.value : it.handle;
-      var stat = it.stat !== undefined ? it.stat : it.note;
+      var stats = (it.stats || []).map(function (s) {
+        return '<span class="p-stat">' + esc(s) + "</span>";
+      }).join("");
       html +=
         "<li>" +
-        (name
-          ? '<span class="' + (platform ? "p-name" : "ticket-region") + '">' + esc(name) + "</span>"
-          : "") +
-        '<span class="' + (platform ? "p-handle" : "") + '">' + esc(value) + "</span>" +
-        (stat ? '<span class="p-stat">' + esc(stat) + "</span>" : "") +
+        '<span class="p-name">' + esc(it.name || "") + "</span>" +
+        '<span class="p-stats">' + stats + "</span>" +
         "</li>";
     });
     html += "</ul>";
     return html;
+  }
+
+  /* 票务渠道列表：{ label, value } */
+  function ticketList(b) {
+    var html = "";
+    if (b.title) html += '<h2 class="block-title">' + esc(b.title) + "</h2>";
+    html += '<ul class="ticket-list">';
+    (b.items || []).forEach(function (it) {
+      html +=
+        "<li>" +
+        '<span class="ticket-region">' + esc(it.label || "") + "</span>" +
+        '<span class="ticket-value">' + esc(it.value || "") + "</span>" +
+        "</li>";
+    });
+    html += "</ul>";
+    return html;
+  }
+
+  /* 键值列表（平台数据 / 票务渠道） */
+  function blockList(b) {
+    return b.tone === "platform" ? platformTable(b) : ticketList(b);
   }
 
   /* 标签 */
@@ -109,7 +126,8 @@
   }
 
   /* 媒体卡：默认展示封面，点击后加载播放（embed 存在时），否则外链
-     —— 窄屏不内嵌，直接走 href；并始终保留一个"独立打开"入口 */
+     —— 窄屏不内嵌，直接走 href；并始终保留一个"独立打开"入口
+     stats：作品数据（播放量 / 点赞 / 评论 …），只罗列数字 */
   function blockMedia(b) {
     var portrait = b.ratio === "portrait";
     var cls = portrait ? "is-portrait" : "is-landscape";
@@ -124,6 +142,16 @@
       "</span>" +
       '<span class="media-title">' + esc(b.title || "") + "</span>" +
       (b.sub ? '<span class="media-sub">' + esc(b.sub) + "</span>" : "") +
+      (b.stats && b.stats.length
+        ? '<ul class="media-stats">' + b.stats.map(function (s) {
+            return (
+              "<li>" +
+              '<span class="ms-label">' + esc(s.label) + "</span>" +
+              '<span class="ms-value">' + esc(s.value) + "</span>" +
+              "</li>"
+            );
+          }).join("") + "</ul>"
+        : "") +
       "</a>";
 
     if (!b.embed) return card;
@@ -182,6 +210,7 @@
   var BLOCKS = {
     image: blockImage,
     figure: blockFigure,
+    heading: blockHeading,
     link: blockLink,
     list: blockList,
     tags: blockTags,
@@ -211,7 +240,7 @@
     return (order || []).map(function (id) {
       var n = byId[id];
       if (!n) return "";
-      var tone = { about: "red", contents: "green", event: "orange", film: "blue", photo: "purple" }[id] || "blue";
+      var tone = { about: "red", contents: "orange", event: "green", photo: "blue" }[id] || "blue";
       return (
         '<a href="' + esc(n.href) + '" class="folder folder-' + id + '" data-target="' + esc(n.id) + '" aria-label="' + esc(n.label) + '">' +
         '<span class="folder-icon folder-icon-' + tone + '"></span>' +
@@ -221,37 +250,33 @@
     }).join("");
   }
 
-  /* ---- 首屏文案 + 岗位版本切换 ---- */
-  function coverHero(role, roles) {
+  /* ---- 岗位版本切换（ABOUT 页） ---- */
+  function roleSwitch(role, roles) {
     var versions = (roles && roles.versions) || {};
     var keys = Object.keys(versions);
-    var switcher = keys.length > 1
-      ? '<div class="role-switch">' + keys.map(function (k) {
-          var v = versions[k];
-          return (
-            '<a href="?role=' + esc(k) + '" data-role="' + esc(k) + '"' +
-            (k === role ? ' class="is-active"' : "") +
-            ">" + esc(v.label) + "</a>"
-          );
-        }).join("") + "</div>"
-      : "";
-
-    var r = versions[role] || { hero: {} };
-    var h = r.hero || {};
+    if (keys.length < 2) return "";
     return (
-      '<div class="cover-hero-main">' +
-      '<p class="cover-hero-kicker">' + esc(h.kicker || "") + "</p>" +
-      '<p class="cover-hero-tagline">' + esc(h.tagline || "") + "</p>" +
-      '<p class="cover-hero-intro">' + esc(h.intro || "") + "</p>" +
-      "</div>" +
-      switcher
+      '<span class="role-switch">' +
+      keys.map(function (k) {
+        var v = versions[k];
+        return (
+          '<a href="?role=' + esc(k) + '" data-role="' + esc(k) + '"' +
+          (k === role ? ' class="is-active"' : "") +
+          ">" + esc(v.label) + "</a>"
+        );
+      }).join("") +
+      "</span>"
     );
   }
 
   /* ---- ABOUT ---- */
-  function about(a) {
+  function about(a, role, roles) {
     var panel = (a.panels || []).filter(function (p) { return p.lang === lang(); })[0] ||
       (a.panels || [])[0] || { text: "", cta: "", ctaHref: "#index" };
+
+    var versions = (roles && roles.versions) || {};
+    var cfg = versions[role] || {};
+    var hero = cfg.hero || {};
 
     var facts = (a.facts || []).map(function (f) {
       return (
@@ -268,18 +293,33 @@
       '<figure class="about-photo"><img src="' + esc(a.photo || "assets/img/about/me.jpg") + '" alt="' + esc(a.photoAlt || "LEI QIYU portrait") + '" loading="lazy" decoding="async" /></figure>' +
       '<div class="about-text">' +
       '<p class="about-bio">' + esc(panel.text) + "</p>" +
-      (panel.cta ? '<a class="about-cta" href="' + esc(panel.ctaHref || "#index") + '">' + esc(panel.cta) + "</a>" : "") +
+      '<div class="about-role">' +
+      '<span class="about-role-label">' + esc(ui("workDirection", "Work Direction")) + "</span>" +
+      roleSwitch(role, roles) +
+      "</div>" +
+      (hero.intro ? '<p class="about-role-intro">' + esc(hero.intro) + "</p>" : "") +
       '<ul class="chips about-chips">' + (a.chips || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
       (facts ? '<ul class="about-facts">' + facts + "</ul>" : "") +
-      "</div></div>"
+      "</div></div>" +
+      (panel.cta
+        ? '<div class="about-cta-row"><a class="about-cta" href="' + esc(panel.ctaHref || "#index") + '">' + esc(panel.cta) + "</a></div>"
+        : "")
     );
   }
 
   /* ---- CONTENTS / EVENT 索引页 ---- */
-  function hub(page, tone) {
-    var cards = (page.cards || []).map(function (c) {
+  function hub(page, tone, order, focus) {
+    var byId = page.projects || {};
+    var ids = (order || []).filter(function (id) { return byId[id]; });
+    Object.keys(byId).forEach(function (id) {
+      if (ids.indexOf(id) < 0) ids.push(id);
+    });
+
+    var cards = ids.map(function (id) {
+      var c = byId[id];
+      var isFocus = focus && focus.indexOf(id) > -1;
       return (
-        '<a class="hub-card hub-card-' + esc(c.tone || tone || "blue") + '" href="' + esc(c.href) + '">' +
+        '<a class="hub-card hub-card-' + esc(c.tone || tone || "blue") + (isFocus ? " is-focus" : "") + '" href="' + esc(c.href) + '">' +
         '<span class="hub-card-num">' + esc(c.num) + "</span>" +
         '<span class="hub-card-name">' + esc(c.name) + "</span>" +
         '<span class="hub-card-desc">' + esc(c.desc) + "</span>" +
@@ -287,18 +327,10 @@
       );
     }).join("");
 
-    var facts = (page.facts || []).map(function (f) {
-      return (
-        '<li><span class="ef-key">' + esc(f.key) + '</span><span class="ef-val">' + esc(f.value) + "</span></li>"
-      );
-    }).join("");
-
     return (
-      '<p class="page-eyebrow">' + esc(page.title) + "</p>" +
       '<h1 class="page-title">' + esc(page.title) + "</h1>" +
       '<p class="hub-lead">' + esc(page.lead || "") + "</p>" +
-      '<div class="hub-grid' + ((page.cards || []).length === 1 ? " is-single" : "") + '">' + cards + "</div>" +
-      (facts ? '<ul class="event-facts">' + facts + "</ul>" : "")
+      '<div class="hub-grid' + (cards && ids.length === 1 ? " is-single" : "") + '">' + cards + "</div>"
     );
   }
 
@@ -314,19 +346,9 @@
             sub: b.sub,
             href: b.href,
             embed: b.embed,
+            stats: b.stats,
             ratio: col.key === "short" ? "portrait" : "landscape"
           });
-        }
-        if (b.type === "list") {
-          return blockList({ items: b.items, tone: "platform" });
-        }
-        if (b.type === "image") {
-          return (
-            '<a class="panel-image" href="' + esc(b.href) + '" target="_blank" rel="noopener">' +
-            '<img src="' + esc(b.src) + '" alt="' + esc(b.alt || "") + '" loading="lazy" decoding="async" />' +
-            '<span class="panel-image-cap">' + esc(b.caption || "") + "</span>" +
-            "</a>"
-          );
         }
         return renderBlock(b);
       }).join("");
@@ -336,6 +358,15 @@
         '<h2 class="folder-panel-tab">' + esc(col.label) + "</h2>" +
         '<div class="folder-panel-body" tabindex="0">' + blocks + "</div>" +
         "</section>"
+      );
+    }).join("");
+
+    var meta = (c.meta || []).map(function (m) {
+      return (
+        "<li>" +
+        '<span class="meta-key">' + esc(m.key) + "</span>" +
+        '<span class="meta-val">' + esc(m.value) + "</span>" +
+        "</li>"
       );
     }).join("");
 
@@ -355,24 +386,23 @@
         '<section class="ch01-analytics">' +
         '<div class="ch01-analytics-head">' +
         "<h2>" + esc(c.analytics.title) + "<span>" + esc(c.analytics.sub || "") + "</span></h2>" +
-        "<p>" + esc(c.analytics.note || "") + "</p>" +
         "</div>" +
         '<ul class="ch01-stats">' + stats + "</ul>" +
-        (c.analytics.comment ? '<p class="ch01-analytics-note">' + esc(c.analytics.comment) + "</p>" : "") +
         "</section>"
       )
       : "";
 
     return (
-      '<p class="page-eyebrow">CONTENTS / CHANNEL 01</p>' +
+      '<p class="page-eyebrow">' + esc(c.eyebrow || "") + "</p>" +
       '<h1 class="page-title">' + esc(c.title) + "</h1>" +
       '<p class="section-lead">' + esc(c.lead || "") + "</p>" +
+      (meta ? '<ul class="meta-list ch01-meta">' + meta + "</ul>" : "") +
       '<div class="ch01-grid">' + cols + "</div>" +
       analytics
     );
   }
 
-  /* ---- 项目页（concert / channel2 / film 共用） ---- */
+  /* ---- 项目页（concert / channel2 共用） ---- */
   function project(p) {
     var meta = (p.meta || []).map(function (m) {
       return (
@@ -385,18 +415,26 @@
       );
     }).join("");
 
-    var caseHtml = p.case
-      ? '<div class="case">' +
-        ["background", "role", "approach", "result"].map(function (k) {
-          if (!p.case[k]) return "";
-          var label = uiCase(k, { background: "Background", role: "Role", approach: "Approach", result: "Result" }[k]);
-          return (
-            '<div class="case-block"><span class="case-label">' + esc(label) + "</span>" +
-            "<p>" + esc(p.case[k]) + "</p></div>"
-          );
-        }).join("") +
-        "</div>"
-      : "";
+    /* 工作内容（업무 설명）：整条列出，不加解释 */
+    var duties = "";
+    if (p.duties && (p.duties.items || []).length) {
+      var items = p.duties.items.map(function (it) {
+        if (typeof it === "string") {
+          return '<li class="duty-item"><span class="duty-text">' + esc(it) + "</span></li>";
+        }
+        return (
+          '<li class="duty-item">' +
+          '<span class="duty-key">' + esc(it.key) + "</span>" +
+          '<span class="duty-val">' + esc(it.value) + "</span>" +
+          "</li>"
+        );
+      }).join("");
+      duties =
+        '<div class="duties">' +
+        '<h2 class="block-title">' + esc(p.duties.title || ui("dutiesTitle", "Duties")) + "</h2>" +
+        '<ul class="duty-list">' + items + "</ul>" +
+        "</div>";
+    }
 
     var sections = (p.sections || []).map(function (s) {
       if (s.type === "split") {
@@ -419,10 +457,9 @@
         ? '<ul class="chips" style="margin-bottom:8px">' + p.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"
         : "") +
       "</div>" +
-      '<p class="project-summary">' + esc(p.summary || "") + "</p>" +
+      (p.summary ? '<p class="project-summary">' + esc(p.summary) + "</p>" : "") +
       (meta ? '<ul class="meta-list project-meta">' + meta + "</ul>" : "") +
-      (p.award ? '<p class="note-line" style="margin-top:18px">' + esc(p.award) + "</p>" : "") +
-      caseHtml +
+      duties +
       sections
     );
   }
@@ -434,15 +471,13 @@
         '<button class="photo-group" data-group="' + esc(g.key) + '" type="button">' +
         '<span class="photo-cover"><img src="' + esc(g.cover) + '" alt="' + esc(g.name) + '" loading="lazy" decoding="async" /></span>' +
         '<span class="photo-name">' + esc(g.name) + "</span>" +
-        '<span class="photo-cap">' + esc(g.caption || "") + "</span>" +
         "</button>"
       );
     }).join("");
 
     return (
-      '<p class="page-eyebrow">PHOTO</p>' +
+      '<p class="page-eyebrow">' + esc(ph.eyebrow || "") + "</p>" +
       '<h1 class="page-title photo-title">' + esc(ph.title) + "</h1>" +
-      '<p class="photo-lead">' + esc(ph.lead || "") + "</p>" +
       '<div class="photo-groups" id="photoGroups">' + groups + "</div>"
     );
   }
@@ -493,61 +528,62 @@
       var n = null;
       (S.nav || []).forEach(function (x) { if (x.id === id) n = x; });
       if (!n) return "";
-      var tone = { about: "red", contents: "green", event: "orange", film: "blue", photo: "purple" }[id] || "blue";
+      var tone = { about: "red", contents: "orange", event: "green", photo: "blue" }[id] || "blue";
       return (
         '<a href="' + esc(n.href) + '" class="folder folder-mini folder-' + esc(n.id) + '" aria-label="' + esc(n.label) + '">' +
         '<span class="folder-icon folder-icon-' + tone + '"></span>' +
+        '<span class="folder-name">' + esc(n.label) + "</span>" +
         "</a>"
       );
     }).join("");
 
     return (
       '<h1 class="page-title">' + esc(c.title) + "</h1>" +
-      '<p class="contact-thanks">' + esc(c.thanks || "") + "</p>" +
-      (c.copyTip ? '<p class="contact-tip">' + esc(c.copyTip) + "</p>" : "") +
       '<ul class="contact-list">' + items + "</ul>" +
       '<nav class="folders folders-mini">' + folders + "</nav>"
     );
   }
 
   /* ---- 目录页 ---- */
-  function catalog(order) {
+  function catalog() {
     var byId = {};
     (S.nav || []).forEach(function (n) { byId[n.id] = n; });
-    var tones = { about: "cat-1", contents: "cat-2", event: "cat-3", film: "cat-4", photo: "cat-5" };
-    var nums = { about: "01", contents: "02", event: "03", film: "04", photo: "05" };
+    var tones = { contents: "cat-1", event: "cat-2", photo: "cat-3" };
 
-    var folders = (order || []).map(function (id) {
+    /* 目录只收作品类入口（ABOUT ME 不进目录），编号按展示顺序递增 */
+    var ids = (S.nav || [])
+      .map(function (n) { return n.id; })
+      .filter(function (id) { return id !== "about"; });
+
+    var folders = ids.map(function (id, i) {
       var n = byId[id];
       if (!n) return "";
+      var num = (i + 1 < 10 ? "0" : "") + (i + 1);
       return (
         '<a href="' + esc(n.href) + '" class="catalog-folder ' + (tones[id] || "cat-1") + '">' +
         (n.preview
           ? '<span class="catalog-preview"><img src="' + esc(n.preview) + '" alt="" loading="lazy" decoding="async" /></span>'
           : "") +
-        '<span class="catalog-num">' + (nums[id] || "") + "</span>" +
+        '<span class="catalog-num">' + num + "</span>" +
         '<span class="catalog-name">' + esc(n.label) + "</span>" +
         '<span class="catalog-desc">' + esc(n.sub || "") + "</span>" +
         "</a>"
       );
     }).join("");
 
-    var anchors = (order || []).map(function (id) {
+    var anchors = ids.map(function (id, i) {
       var n = byId[id];
-      return n ? '<a href="' + esc(n.href) + '">' + (nums[id] || "") + " " + esc(n.label) + "</a>" : "";
+      var num = (i + 1 < 10 ? "0" : "") + (i + 1);
+      return n ? '<a href="' + esc(n.href) + '">' + num + " " + esc(n.label) + "</a>" : "";
     }).join("");
 
-    var total = (order || []).length;
+    var total = ids.length;
     var year = ui("catalogYear", "2026");
 
     return {
       title:
         '<h1 class="index-title">' +
         '<span class="index-title-main">' + esc(ui("catalogTitle", "Catalog")) + "</span>" +
-        '<span class="index-title-slash">\\</span>' +
-        '<span class="index-title-stack"><span class="index-title-year">' + esc(year) + "</span>" +
-        '<span class="index-title-sub">' + esc(ui("catalogSub", "Of Works")) + "</span></span>" +
-        '<span class="index-title-slash">/</span>' +
         "</h1>" +
         '<p class="index-label">' + esc(ui("catalogLabel", "作品目录")) + "</p>" +
         '<div class="catalog">' + folders + "</div>" +
@@ -561,7 +597,7 @@
     esc: esc,
     lang: lang,
     coverFolders: coverFolders,
-    coverHero: coverHero,
+    roleSwitch: roleSwitch,
     about: about,
     hub: hub,
     channel1: channel1,

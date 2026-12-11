@@ -83,7 +83,7 @@
     return versions[role] || versions[(S.roles && S.roles.default)] || {};
   }
 
-  /* 当前岗位版本下的入口顺序（目录 / 首页文件夹 / CONTACT 小图标共用） */
+  /* 当前岗位版本下的入口顺序（首页文件夹 / CONTACT 小图标共用） */
   function navOrder() {
     var ids = (S.nav || []).map(function (n) { return n.id; });
     var cfg = roleCfg();
@@ -94,6 +94,19 @@
       if (order.indexOf(id) < 0) order.push(id);
     });
     return order;
+  }
+
+  /* 当前岗位版本下的项目排序 / 展示重点 */
+  function contentsOrder() {
+    return roleCfg().contentsOrder || [];
+  }
+
+  function eventOrder() {
+    return roleCfg().eventOrder || [];
+  }
+
+  function focus() {
+    return roleCfg().focus || [];
   }
 
   function findProject(id) {
@@ -110,23 +123,29 @@
   function renderRoleParts() {
     var order = navOrder();
     setHTML("#coverFolders", C.coverFolders(order));
-    setHTML("#coverHero", C.coverHero(role, S.roles));
-    var cat = C.catalog(order);
+    var cat = C.catalog();
     setHTML("#indexContent", cat.title);
     setHTML("#indexAnchors", cat.anchors);
     setHTML("#contactContent", C.contact(S.contact, order));
   }
 
+  function renderAbout() {
+    setHTML("#aboutContent", C.about(S.about, role, S.roles));
+  }
+
+  function renderHubs() {
+    setHTML("#contentsContent", C.hub(S.contents, null, contentsOrder(), focus()));
+    setHTML("#eventContent", C.hub(S.event, "orange", eventOrder(), focus()));
+  }
+
   function renderAll() {
     renderRoleParts();
+    renderAbout();
+    renderHubs();
 
-    setHTML("#aboutContent", C.about(S.about));
-    setHTML("#contentsContent", C.hub(S.contents));
-    setHTML("#eventContent", C.hub(S.event, "orange"));
     setHTML("#channel1Content", C.channel1(S.channel1));
     setHTML("#channel2Content", C.project(findProject("channel2")));
     setHTML("#concertContent", C.project(findProject("concert")));
-    setHTML("#filmContent", C.project(findProject("film")));
     setHTML("#photoContent", C.photo(S.photo));
     setHTML("#skillContent", C.skill(S.skill));
   }
@@ -136,8 +155,10 @@
      ======================================================= */
   function setRoleParam(next) {
     try {
-      var base = win.location.pathname + (win.location.hash || "");
-      win.history.replaceState(null, "", base + "?role=" + encodeURIComponent(next));
+      /* 查询串必须放在 hash 之前，否则会被吞进锚点里，刷新后读不到 */
+      var base = win.location.pathname;
+      var hash = win.location.hash || "";
+      win.history.replaceState(null, "", base + "?role=" + encodeURIComponent(next) + hash);
     } catch (e) {
       /* file:// 下部分内核禁用 history API —— 忽略，界面仍然切换 */
     }
@@ -152,6 +173,8 @@
     role = next;
     setRoleParam(next);
     renderRoleParts();
+    renderAbout();
+    renderHubs();
   });
 
   /* =======================================================
