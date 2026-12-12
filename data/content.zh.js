@@ -84,7 +84,7 @@ window.SITE = {
     panels: [
       {
         lang: "zh",
-        text: "你好！我是 LEI QIYU，一名内容创作者兼摄影师。我从事影像企划·拍摄·剪辑与社交媒体平台运营，也凭借演出导演组的一线经验，具备演出与活动企划的执行能力。我熟练使用中·韩·英三种语言，并能把设计工具、剪辑软件与 AI 工具（Vibe Coding）一并用进创作。",
+        text: "我是一名内容创作者兼摄影师雷骐毓（LEI QIYU），熟练视频策划、拍摄和剪辑以及社交媒体平台运营工作，并且拥有演唱会策划团队的经验，具备演出及活动策划能力。我精通韩语、英语和中文三种语言，并能熟练运用设计、编辑工具以及 AI 工具（Vibe Coding）。",
         cta: "查看更多作品 →",
         ctaHref: "#index"
       },
@@ -118,7 +118,7 @@ window.SITE = {
       channel1: {
         num: "CHANNEL 01",
         name: "Kiyo Ray",
-        desc: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR、Portrait 等内容",
+        desc: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR 等内容",
         href: "#channel1",
         tone: "green"
       },
@@ -138,7 +138,7 @@ window.SITE = {
   channel1: {
     eyebrow: "CONTENTS / CHANNEL 01",
     title: "Kiyo Ray",
-    lead: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR、Portrait 等内容",
+    lead: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR 等内容",
     meta: [{ key: "负责", value: "SNS 运营 & 内容制作" }],
     columns: [
       {
@@ -148,7 +148,7 @@ window.SITE = {
           {
             type: "heading",
             title: "个人频道企划及运营",
-            sub: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR、Portrait 等内容"
+            sub: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR 等内容"
           },
           {
             type: "link",
@@ -184,9 +184,9 @@ window.SITE = {
             poster: "assets/img/channel/dy-1.jpg",
             alt: "首尔必逛之“圣水”超全10min不绕路攻略",
             title: "首尔必逛之“圣水”超全10min不绕路攻略 #韩国旅游 #首尔旅行 #圣水洞",
-            href: "https://v.douyin.com/_SDBhTviz54/",
+            href: "https://www.douyin.com/user/self?modal_id=7659081146257543802",
             stats: [
-              { label: "播放量", value: "269,515" },
+              { label: "播放量", value: "269K+" },
               { label: "点赞", value: "13,819" },
               { label: "分享", value: "6,430" },
               { label: "评论", value: "394" },
@@ -196,15 +196,15 @@ window.SITE = {
           {
             type: "media",
             poster: "assets/img/channel/dy-2.jpg",
-            alt: "首尔必逛街区之“龙山”篇一日攻略",
-            title: "首尔必逛街区之“龙山”篇一日攻略 #韩国旅游 #旅游攻略扶持计划",
-            href: "https://v.douyin.com/PW96ikQTf8w/",
+            alt: "韩国生活成本｜月租 4000+ 的 Loft 测评",
+            title: "韩国生活成本｜月租 4000+ 的 Loft 测评",
+            href: "https://www.xiaohongshu.com/explore/68df75e3000000000401094c?xsec_token=YB64o4PZSex_1lgm3zid-BPabMYCTk5iYKQriOVFNLINM=&xsec_source=pc_creatormng",
             stats: [
-              { label: "播放量", value: "149,437" },
-              { label: "点赞", value: "6,688" },
-              { label: "分享", value: "2,759" },
-              { label: "评论", value: "134" },
-              { label: "收藏", value: "4,589" }
+              { label: "播放量", value: "668K+" },
+              { label: "点赞", value: "5,555" },
+              { label: "分享", value: "276" },
+              { label: "评论", value: "179" },
+              { label: "收藏", value: "239" }
             ]
           },
           {
@@ -212,13 +212,27 @@ window.SITE = {
             poster: "assets/img/channel/dy-3.jpg",
             alt: "韩娱打工人*男团演唱会策划的一日vlog",
             title: "韩娱打工人*男团演唱会策划的一日vlog #vlog日常 #韩国生活",
-            href: "https://v.douyin.com/Rjt4odleUSw/",
+            href: "https://www.douyin.com/user/self?modal_id=7710477744106497727",
             stats: [
-              { label: "播放量", value: "67,579" },
+              { label: "播放量", value: "68K+" },
               { label: "点赞", value: "2,970" },
               { label: "分享", value: "353" },
               { label: "评论", value: "51" },
               { label: "收藏", value: "249" }
+            ]
+          },
+          {
+            type: "media",
+            poster: "assets/img/channel/dy-4.jpg",
+            alt: "韩国黑五｜购物教程",
+            title: "韩国黑五｜购物教程",
+            href: "https://www.xiaohongshu.com/explore/6a32ae92000000000701268f?xsec_token=YBEeUTnIOBvdU4YjRKTmdLs-STaYd6_F7gGdZDYodTRaE=&xsec_source=pc_creatormng",
+            stats: [
+              { label: "播放量", value: "45K+" },
+              { label: "点赞", value: "3,172" },
+              { label: "分享", value: "488" },
+              { label: "评论", value: "57" },
+              { label: "收藏", value: "2,076" }
             ]
           }
         ]
@@ -282,6 +296,20 @@ window.SITE = {
               { label: "点赞", value: "77" },
               { label: "视频时长", value: "7:14" }
             ]
+          },
+          {
+            type: "media",
+            poster: "assets/img/channel/yt-5.jpg",
+            alt: "OLIVE YOUNG shopping haul",
+            title: "OLIVE YOUNG｜shopping haul",
+            href: "https://creator.douyin.com/creator-micro/work-management/work-detail/7708999174800428339?enter_from=content&work_card_context=5d28460a-c8f7-4b28-969f-e63f2fc63e05",
+            stats: [
+              { label: "播放量", value: "87K+" },
+              { label: "点赞", value: "6,464" },
+              { label: "分享", value: "1,841" },
+              { label: "评论", value: "300" },
+              { label: "收藏", value: "1,353" }
+            ]
           }
         ]
       }
@@ -322,7 +350,7 @@ window.SITE = {
         { key: "负责", value: "演出企划 & 内容营销团队" },
         { key: "期间", value: "2026.11.21 – 2027.02.13", note: "13 场" },
         { key: "演出", value: "每周六 19:00" },
-        { key: "场地", value: "粉红木马厅 POPTINST HALL", note: "首尔钟路区贞鹤路 307 号 B3" },
+        { key: "场地", value: "POPTINST HALL", note: "首尔钟路区贞鹤路 307 号 B3" },
         {
           key: "演出详情",
           value: "linktr.ee/thedreamers.show",
@@ -333,12 +361,12 @@ window.SITE = {
       duties: {
         title: "工作内容",
         items: [
-          "搭建演唱会观众互动角，撰写脚本并完成现场布置",
-          "长视频·短视频的拍摄企划、脚本与分镜制作",
-          "宣传文案、采访脚本、邀请函与演出主标语制作",
-          "Instagram、YouTube、TikTok、小红书等 SNS 平台内容制作与运营",
-          "对接媒体与网红，处理 B2B 事务协商",
-          "现场肖像拍摄、演出现场照片与幕后花絮拍摄"
+          "节目策划：编排演唱会互动环节，制作脚本，布置现场等",
+          "内容策划：策划拍摄内容（长视频/短视频），制作脚本以及分镜等",
+          "文案策划：宣传文案、采访脚本、邀请函、主题 slogan 等",
+          "新媒体 SNS 运营：管理运营 Instagram、YouTube、抖音、小红书等平台内容",
+          "媒体对接：邀请媒体 / Influencer，对接 B2B 业务等",
+          "摄影摄像：现场定妆照、现场图、花絮拍摄等"
         ]
       },
       sections: [
@@ -352,7 +380,6 @@ window.SITE = {
           },
           right: {
             type: "cast",
-            title: "LINE UP",
             figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers 出演阵容 — DIGNITY / AIMERS" }
           }
         }
@@ -372,8 +399,8 @@ window.SITE = {
       duties: {
         title: "工作内容",
         items: [
-          "视频剪辑、调色、补拍推进、音频处理等",
-          "频道页面管理、缩略图制作、视频标题企划等"
+          "影片剪辑、调色、补拍、音频处理等",
+          "管理主页、制作封面、策划标题等"
         ]
       },
       sections: [
@@ -514,7 +541,6 @@ window.SITE = {
       key: "语言",
       cells: ["韩语(TOPIK)", "6级", "英语(IELTS)", "7", "中文", "母语"]
     },
-    foot: "TOPIK 6 级 · IELTS 7 · 中文母语 —— 中·韩·英三语，企划案与 SNS 文案可直接产出。"
   },
 
   /* =======================================================

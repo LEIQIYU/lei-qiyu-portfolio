@@ -112,7 +112,7 @@ window.SITE = {
       channel1: {
         num: "CHANNEL 01",
         name: "Kiyo Ray",
-        desc: "총 33K+ 구독자, 6개 플랫폼 보유. 브이로그, 숏폼, ASMR, 포트레이트 등 콘텐츠",
+        desc: "총 33K+ 구독자, 6개 플랫폼 보유. 브이로그, 숏폼, ASMR 등 콘텐츠",
         href: "#channel1",
         tone: "green"
       },
@@ -132,7 +132,7 @@ window.SITE = {
   channel1: {
     eyebrow: "CONTENTS / CHANNEL 01",
     title: "Kiyo Ray",
-    lead: "총 33K+ 구독자, 6개 플랫폼 보유. 브이로그, 숏폼, ASMR, 포트레이트 등 콘텐츠",
+    lead: "총 33K+ 구독자, 6개 플랫폼 보유. 브이로그, 숏폼, ASMR 등 콘텐츠",
     meta: [{ key: "담당", value: "SNS 운영 & 콘텐츠 제작" }],
     columns: [
       {
@@ -142,7 +142,7 @@ window.SITE = {
           {
             type: "heading",
             title: "개인 채널 기획 및 운영",
-            sub: "총 33K+ 구독자, 6개 플랫폼 보유. 브이로그, 숏폼, ASMR, 포트레이트 등 콘텐츠"
+            sub: "총 33K+ 구독자, 6개 플랫폼 보유. 브이로그, 숏폼, ASMR 등 콘텐츠"
           },
           {
             type: "link",
@@ -178,9 +178,9 @@ window.SITE = {
             poster: "assets/img/channel/dy-1.jpg",
             alt: "首尔必逛之“圣水”超全10min不绕路攻略",
             title: "首尔必逛之“圣水”超全10min不绕路攻略 #韩国旅游 #首尔旅行 #圣水洞",
-            href: "https://v.douyin.com/_SDBhTviz54/",
+            href: "https://www.douyin.com/user/self?modal_id=7659081146257543802",
             stats: [
-              { label: "조회수", value: "269,515" },
+              { label: "조회수", value: "269K+" },
               { label: "좋아요", value: "13,819" },
               { label: "공유", value: "6,430" },
               { label: "댓글", value: "394" },
@@ -190,15 +190,15 @@ window.SITE = {
           {
             type: "media",
             poster: "assets/img/channel/dy-2.jpg",
-            alt: "首尔必逛街区之“龙山”篇一日攻略",
-            title: "首尔必逛街区之“龙山”篇一日攻略 #韩国旅游 #旅游攻略扶持计划",
-            href: "https://v.douyin.com/PW96ikQTf8w/",
+            alt: "韩国生活成本｜月租 4000+ 的 Loft 测评",
+            title: "韩国生活成本｜月租 4000+ 的 Loft 测评",
+            href: "https://www.xiaohongshu.com/explore/68df75e3000000000401094c?xsec_token=YB64o4PZSex_1lgm3zid-BPabMYCTk5iYKQriOVFNLINM=&xsec_source=pc_creatormng",
             stats: [
-              { label: "조회수", value: "149,437" },
-              { label: "좋아요", value: "6,688" },
-              { label: "공유", value: "2,759" },
-              { label: "댓글", value: "134" },
-              { label: "저장", value: "4,589" }
+              { label: "조회수", value: "668K+" },
+              { label: "좋아요", value: "5,555" },
+              { label: "공유", value: "276" },
+              { label: "댓글", value: "179" },
+              { label: "저장", value: "239" }
             ]
           },
           {
@@ -206,13 +206,27 @@ window.SITE = {
             poster: "assets/img/channel/dy-3.jpg",
             alt: "韩娱打工人*男团演唱会策划的一日vlog",
             title: "韩娱打工人*男团演唱会策划的一日vlog #vlog日常 #韩国生活",
-            href: "https://v.douyin.com/Rjt4odleUSw/",
+            href: "https://www.douyin.com/user/self?modal_id=7710477744106497727",
             stats: [
-              { label: "조회수", value: "67,579" },
+              { label: "조회수", value: "68K+" },
               { label: "좋아요", value: "2,970" },
               { label: "공유", value: "353" },
               { label: "댓글", value: "51" },
               { label: "저장", value: "249" }
+            ]
+          },
+          {
+            type: "media",
+            poster: "assets/img/channel/dy-4.jpg",
+            alt: "韩国黑五｜购物教程",
+            title: "韩国黑五｜购物教程",
+            href: "https://www.xiaohongshu.com/explore/6a32ae92000000000701268f?xsec_token=YBEeUTnIOBvdU4YjRKTmdLs-STaYd6_F7gGdZDYodTRaE=&xsec_source=pc_creatormng",
+            stats: [
+              { label: "조회수", value: "45K+" },
+              { label: "좋아요", value: "3,172" },
+              { label: "공유", value: "488" },
+              { label: "댓글", value: "57" },
+              { label: "저장", value: "2,076" }
             ]
           }
         ]
@@ -276,6 +290,20 @@ window.SITE = {
               { label: "좋아요", value: "77" },
               { label: "영상 길이", value: "7:14" }
             ]
+          },
+          {
+            type: "media",
+            poster: "assets/img/channel/yt-5.jpg",
+            alt: "OLIVE YOUNG shopping haul",
+            title: "OLIVE YOUNG｜shopping haul",
+            href: "https://creator.douyin.com/creator-micro/work-management/work-detail/7708999174800428339?enter_from=content&work_card_context=5d28460a-c8f7-4b28-969f-e63f2fc63e05",
+            stats: [
+              { label: "조회수", value: "87K+" },
+              { label: "좋아요", value: "6,464" },
+              { label: "공유", value: "1,841" },
+              { label: "댓글", value: "300" },
+              { label: "저장", value: "1,353" }
+            ]
           }
         ]
       }
@@ -316,7 +344,7 @@ window.SITE = {
         { key: "담당", value: "공연 기획 & 콘텐츠 마케팅팀" },
         { key: "기간", value: "2026.11.21 – 2027.02.13", note: "13회차 공연" },
         { key: "공연", value: "매주 토요일 7 PM" },
-        { key: "장소", value: "팝틴스트홀 POPTINST HALL", note: "서울 종로구 자하문로 307 지하3층" },
+        { key: "장소", value: "POPTINST HALL", note: "서울 종로구 자하문로 307 지하3층" },
         {
           key: "공연 상세",
           value: "linktr.ee/thedreamers.show",
@@ -327,12 +355,12 @@ window.SITE = {
       duties: {
         title: "업무 설명",
         items: [
-          "콘서트 관객 인터랙션 코너 구성, 대본 제작, 현장 세팅 등 진행",
-          "롱폼·숏폼 영상 촬영 기획, 대본 및 콘티 제작",
-          "홍보 문구, 인터뷰 대본, 초청장, 공연 메인 슬로건 제작",
-          "인스타그램, 유튜브, 틱톡, 샤오홍슈 등 SNS 플랫폼 콘텐츠 제작 & 운영",
-          "언론사 및 인플루언서 섭외, B2B 업무 연계 및 협의",
-          "현장 프로필 촬영, 공연 현장 사진, 비하인드 컷 촬영 진행"
+          "프로그램 기획: 콘서트 인터랙션 구성, 대본 제작, 현장 세팅 등",
+          "콘텐츠 기획: 촬영 콘텐츠(롱폼/숏폼) 기획, 대본 및 스토리보드 제작 등",
+          "카피 기획: 홍보 카피, 인터뷰 스크립트, 초대장, 메인 슬로건 등",
+          "신규 미디어 SNS 운영: Instagram, YouTube, 틱톡, 샤오홍슈 등 플랫폼 콘텐츠 운영",
+          "미디어 연결: 미디어 및 Influencer 초대, B2B 업무 협상 등",
+          "사진·영상 촬영: 현장 메이크업 사진, 현장 사진, 비하인드 촬영 등"
         ]
       },
       sections: [
@@ -346,7 +374,6 @@ window.SITE = {
           },
           right: {
             type: "cast",
-            title: "LINE UP",
             figure: { src: "assets/img/concert/cast.jpg", alt: "THE Dreamers CAST — DIGNITY / AIMERS" }
           }
         }
@@ -366,8 +393,8 @@ window.SITE = {
       duties: {
         title: "업무 설명",
         items: [
-          "영상 편집, 색보정, 보충 촬영 진행, 오디오 처리 등",
-          "채널 페이지 관리, 썸네일 제작, 영상 타이틀 기획 등"
+          "영상 편집, 색보정, 보충 촬영, 오디오 처리 등",
+          "홈페이지 관리, 커버 제작, 제목 기획 등"
         ]
       },
       sections: [
@@ -508,7 +535,6 @@ window.SITE = {
       key: "어학",
       cells: ["한국어(TOPIK)", "6급", "영어(IELTS)", "7", "중국어", "모국어"]
     },
-    foot: "TOPIK 6급 · IELTS 7 · 중국어 모국어 — 중국어·한국어·영어 3개 국어 가능, 기획안과 SNS 카피를 바로 쓸 수 있습니다."
   },
 
   /* =======================================================

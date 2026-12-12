@@ -422,7 +422,7 @@
   }
 
   function initParticles() {
-    var canvas = doc.getElementById("coverParticles");
+    var canvas = doc.getElementById("pointerParticles");
     if (!canvas) return;
     var ctx = canvas.getContext && canvas.getContext("2d");
     if (!ctx) return;
@@ -535,19 +535,7 @@
     doc.addEventListener("mouseleave", onLeave);
     win.requestAnimationFrame(tick);
 
-    /* 封面滚出视口即停：正文阅读时不再跑动画 */
-    if ("IntersectionObserver" in win) {
-      var io = new win.IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            visible = entry.isIntersecting;
-          });
-        },
-        { threshold: 0.02 }
-      );
-      var stage = $(".cover-stage");
-      if (stage) io.observe(stage);
-    }
+    /* 全站生效：画布固定在视口层，滚到任何页面都继续跟随鼠标 */
     doc.addEventListener("visibilitychange", function () {
       visible = !doc.hidden;
     });
