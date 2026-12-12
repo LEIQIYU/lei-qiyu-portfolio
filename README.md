@@ -6,6 +6,7 @@
 - 中文站：`index.html`
 - 韩文站：`index.ko.html`
 - 无构建步骤：纯 HTML + CSS + 原生 JavaScript，`file://` 双击也能直接打开
+- **开工前先读 [`AGENTS.md`](./AGENTS.md)**：本项目的长期协作规则（改哪些、怎么改、改完怎么验）
 
 ---
 
@@ -15,6 +16,8 @@
 portfolio/
 ├── index.html            # 中文站页面壳（结构，内容由 JS 注入）
 ├── index.ko.html         # 韩文站页面壳（结构与中文站完全一致，只差语言与内容文件）
+│
+├── AGENTS.md             # 本项目的长期协作规则（每轮开工前先读）
 │
 ├── data/                 # ① 内容层：站内所有文案与项目数据只在这里
 │   ├── content.zh.js     #    window.SITE = { ... }（内部是严格 JSON）
@@ -32,7 +35,7 @@ portfolio/
 ├── assets/
 │   ├── img/
 │   │   ├── about/        #  头像
-│   │   ├── channel/      #  频道封面（抖音竖版 dy-1~3 / YouTube 横版 yt-1~4）
+│   │   ├── channel/      #  频道封面（抖音竖版 dy-1~4 / YouTube 横版 yt-1~5）
 │   │   ├── concert/      #  演出海报 / CAST（同画幅 0.707，等宽等高）
 │   │   ├── project/      #  项目素材（B 站封面、票务、职员表）
 │   │   └── photos/       #  写真 6 组（长边 ≤1400px，q86 渐进式）
@@ -126,6 +129,11 @@ portfolio/
 
 每条视频的数据统一写在对应 `media.stats[]` 里 —— 没有独立的「代表作后台数据」板块。
 
+**当前数据（第五轮）**：SHORT 3 条（`dy-1` 圣水篇 / `dy-2` Loft 测评 / `dy-3` 演唱会策划 vlog，
+抖音与小红书链接，不可 iframe 内嵌 → 整卡即外链）；LONG 5 条，其中 `yt-1`~`yt-4` 为 YouTube
+（有 `embed` 字段，点击封面才插入 iframe），`yt-5`（OLIVE YOUNG haul）为抖音创作者后台链接，
+同样不可内嵌 → 整卡即外链、无「打开原链接」副按钮。
+
 ---
 
 ## 三、交互约定
@@ -134,7 +142,8 @@ portfolio/
 | --- | --- |
 | 不劫持滚动 | 完全使用浏览器原生锚点滚动（CSS `scroll-behavior: smooth`），无 JS 拦截 |
 | 不做强制入场动画 | 已删除 ABOUT 的 IO 弹出动画与 JS 平滑滚动 |
-| 装饰动效收敛 | 鼠标粒子轨迹只在封面页启用，封面滚出视口即停；媒体卡 / 写真卡不再悬停缩放 |
+| 装饰动效收敛 | 鼠标光点轨迹为**全站**生效（第五轮起）：单一 `position: fixed` 视口层画布挂在 `body` 末尾，滚到任何分区都继续跟随鼠标；`pointer-events: none`，不挡交互 |
+| 动效降级 | `prefers-reduced-motion: reduce` 不绘制粒子；触屏（`(hover: hover)` 不匹配）不绘制；标签页隐藏时暂停绘制 |
 | 目录悬停预览 | **已下线**（`.catalog-preview` 相关 CSS、渲染、数据一并删除） |
 | 视频按需加载 | 默认只显示封面，点击才插入 `youtube-nocookie` iframe；关闭按钮移除 iframe → 资源释放 |
 | 窄屏入口 | 视频卡下方常驻「打开原链接 ↗」，窄屏（≤700px）不内嵌，直接走外链 |
@@ -204,11 +213,19 @@ python3 tools/make_shot.py
 | --- | --- | --- |
 | `assets/img/photos/` | 6.5MB | 32 张，长边 ≤1400px，JPEG q86 渐进式；原图在 git 历史里可取回 |
 | `assets/img/project/` | 700KB | B 站封面等 |
-| `assets/img/channel/` | 716KB | 频道封面 |
+| `assets/img/channel/` | 1.2MB | 频道封面（dy-1~4 竖版 / yt-1~5 横版） |
 | `assets/img/concert/` | 328KB | 海报 + CAST |
+| `assets/img/about/` | 240KB | 头像 |
 | `assets/video/cover.mp4` | 912KB | 首屏视频，`preload="metadata"` |
+| **合计** | **9.9MB** | |
 
 照片原图 20.3MB → 6.5MB（省 68%），JPEG 量化损失 PSNR 均值 40.0 dB（36.2 ~ 44.6），肉眼无损。
+
+### 未被引用的素材（保留在盘上，待确认后再删）
+
+| 文件 | 体积 | 状态 |
+| --- | --- | --- |
+| `assets/img/channel/dy-4.jpg` | 88KB | 韩国黑五短视频封面。第五轮 SHORT 改为 3 条后暂时没有引用；恢复第 4 条只需在 `data/content.*.js` 的 SHORT 里加回一条并指向它 |
 
 ---
 
@@ -233,6 +250,19 @@ python3 tools/make_shot.py
 | `v11-restyle` | v7 构图回退 + 简历重写（中韩同步） |
 | `v12-job-focus` | 求职导向第三轮：目录简化 / 数据下沉到条目 / 演出页重排 / 分栏修正 |
 | `v13-layout-cleanup` | 求职导向第四轮：章节小字进 chrome / CHANNEL 01 改版 / EVENT 左对齐 / 悬停预览与死代码下线 / 素材压缩 |
+| `v14-content-refresh` | 求职导向第五轮：全站鼠标光点 / ABOUT ME 文案改写 / CONTENTS·Kiyo Ray 去掉 portrait 标签 / CHANNEL 01 换数据 / THE Dreamers 重排 / MY SKILL 去掉语言等级 |
+
+### 已知问题（尚未修，待确认）
+
+**直接用带 hash 的地址打开页面会落到错误的分区。**
+例如打开 `index.html#photo`，浏览器会在各分区内容尚未由 JS 渲染时就把滚动位置定在 `#photo`，
+JS 渲染完成后文档变高，滚动位置却停在旧坐标，于是视口停在 **CONCERT** 分区。
+站内点击（封面文件夹 → 分区）走的是同文档锚点，定位正常，不受影响。
+
+- 已确认 **v13（第四轮存档）同样如此** → 属既有缺陷，非某一轮引入的回归。
+- 候选修法：`js/app.js` 的 `boot()` 末尾，若 `location.hash` 有值，则在 `renderAll()` 之后
+  重新滚动一次到对应 `section`（约 3 行），并临时关掉 `scroll-behavior: smooth` 避免二次动画。
+- 影响面：站点入口是 GitHub Pages 根路径（无 hash），只有「把 `#contents` 之类的链接发给 HR」这种用法会踩到。
 
 ---
 

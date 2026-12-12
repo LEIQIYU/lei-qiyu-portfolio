@@ -241,7 +241,6 @@ table {
 }
 
 .muted { color: var(--ink-mute); }
-.serif { font-family: var(--font-serif); }
 
 /* =========================================================
    RESPONSIVE

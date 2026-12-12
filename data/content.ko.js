@@ -214,20 +214,6 @@ window.SITE = {
               { label: "댓글", value: "51" },
               { label: "저장", value: "249" }
             ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-4.jpg",
-            alt: "韩国黑五｜购物教程",
-            title: "韩国黑五｜购物教程",
-            href: "https://www.xiaohongshu.com/explore/6a32ae92000000000701268f?xsec_token=YBEeUTnIOBvdU4YjRKTmdLs-STaYd6_F7gGdZDYodTRaE=&xsec_source=pc_creatormng",
-            stats: [
-              { label: "조회수", value: "45K+" },
-              { label: "좋아요", value: "3,172" },
-              { label: "공유", value: "488" },
-              { label: "댓글", value: "57" },
-              { label: "저장", value: "2,076" }
-            ]
           }
         ]
       },

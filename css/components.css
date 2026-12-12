@@ -668,7 +668,6 @@
    RESPONSIVE
    ========================================================= */
 @media (max-width: 900px) {
-  .catalog { grid-template-columns: repeat(3, 1fr); }
   .hub-grid { grid-template-columns: 1fr; }
 }
 
@@ -679,5 +678,4 @@
 
 @media (max-width: 560px) {
   .folders-mini .folder { margin: 0 12px; }
-  .media-frame.is-portrait { padding-top: 133.33%; }
 }
