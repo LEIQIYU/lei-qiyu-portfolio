@@ -48,8 +48,8 @@
 
 .folder-icon-red { background: #ff5b5b; }
 .folder-icon-green { background: #34d35a; }
-.folder-icon-blue { background: #4a8bff; }
-.folder-icon-orange { background: #ffb84d; }
+.folder-icon-blue { background: var(--accent-4); }
+.folder-icon-orange { background: var(--accent-2); }
 
 .folder-name {
   display: block;
@@ -238,10 +238,10 @@
 .hub-card-desc-line { display: block; }
 
 .hub-card-green { --hub-tint: #34d35a; }
-.hub-card-blue { --hub-tint: #4a8bff; }
-.hub-card-orange { --hub-tint: #ffb84d; }
+.hub-card-blue { --hub-tint: var(--accent-4); }
+.hub-card-orange { --hub-tint: var(--accent-2); }
 .hub-card-red { --hub-tint: #ff5b5b; }
-.hub-card-purple { --hub-tint: #b49bf0; }
+.hub-card-purple { --hub-tint: var(--accent-5); }
 
 /* =========================================================
    MEDIA CARD (视频封面 → 点击加载)

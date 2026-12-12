@@ -416,8 +416,8 @@
 .folder-panel-body::-webkit-scrollbar-track { background: transparent; }
 
 .folder-panel.is-platform .folder-panel-tab { background: #34d35a; }
-.folder-panel.is-short .folder-panel-tab { background: #ffb84d; }
-.folder-panel.is-long .folder-panel-tab { background: #4a8bff; }
+.folder-panel.is-short .folder-panel-tab { background: var(--accent-2); }
+.folder-panel.is-long .folder-panel-tab { background: var(--accent-4); }
 
 /* 栏内每个内容块各自成组，避免 grid 拆分缩略图与外链入口 */
 .panel-block { min-width: 0; }

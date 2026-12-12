@@ -150,6 +150,28 @@ portfolio/
 | 一键复制 | `navigator.clipboard` → `document.execCommand('copy')` → 选中文本提示手动复制，三级回退 |
 | 小工具嵌入 | linktr.ee 返回 `X-Frame-Options: SAMEORIGIN`，无法 iframe 嵌套，改为外链药丸卡片 |
 | 封面构图 | 16:9 纯窗口框 + 4 个散落文件夹，不放任何文案区 |
+| 外部依赖 | **只有 Google Fonts 一个**。请求 3 个字族（Noto Serif KR / Noto Serif SC / Inter），是首屏最大开销来源，见「性能与素材」 |
+
+### 字体依赖的取舍
+
+CSS 里保留完整回退栈，但**只从 Google Fonts 请求真正用到的族**：
+
+```css
+--font-sans:  "Inter", "IBM Plex Sans", -apple-system, … ;
+--font-serif: "Noto Serif KR", "Nanum Myeongjo", "Noto Serif SC", … ;
+```
+
+| 字族 | 在 CSS 栈里 | 从 Google 请求 | 理由 |
+| --- | --- | --- | --- |
+| Noto Serif KR | ✅ 第 1 位 | ✅ | 韩文正文（명조체），实际下载 1.70MB |
+| Noto Serif SC | ✅ 第 3 位 | ✅ | 中文衬线正文，实际下载 642KB |
+| Inter | ✅ 第 1 位 | ✅ | 拉丁/数字，实际下载 47KB |
+| Nanum Myeongjo | ✅ 第 2 位（本地回退） | ❌ **不请求** | 网络日志证明整页 **0 下载**，请求它只是白白多 276 条 `@font-face` |
+| IBM Plex Sans | ✅ 第 2 位（本地回退） | ❌ **不请求** | 同上，0 下载 |
+
+- 保留在 CSS 栈里 = 用户本机若装了这套字，仍按原样生效；只是不再从网络下载。
+- 删掉请求后 Google Fonts 的 CSS 响应 **821KB → 636KB**（未压缩），gzip 传输 **202KB → 163KB（-19%）**，`@font-face` 规则 1004 条 → 703 条。
+- **判断依据是网络日志，不是推测**：改前在真实浏览器里滚完整页，确认这两族一次都没下载过。
 
 ---
 
@@ -221,6 +243,32 @@ python3 tools/make_shot.py
 
 照片原图 20.3MB → 6.5MB（省 68%），JPEG 量化损失 PSNR 均值 40.0 dB（36.2 ~ 44.6），肉眼无损。
 
+### 首屏真实加载量（中文站，真实浏览器实测）
+
+| 项目 | 体积 | 说明 |
+| --- | --- | --- |
+| 站点自身（HTML+CSS×3+JS×2+数据+首屏 1 图） | 350KB | `loading="lazy"` 生效，其余图片不参与首屏（原始字节；GitHub Pages 走 gzip 后文本部分仅 31KB） |
+| `assets/video/cover.mp4` | 911KB | 封面视频，`preload="metadata"` 但因 `autoplay` 仍会完整下载 |
+| Google Fonts CSS（gzip 传输） | 163KB | 3 族 12 字重 → 703 条 `@font-face`（未压缩 636KB） |
+| Google Fonts woff2 × 41 | 2,394KB | Noto Serif KR 1,705KB（31 片）/ Noto Serif SC 642KB（9 片）/ Inter 47KB（1 片） |
+| **首屏合计** | **约 3.73MB** | **字体 2,557KB，占 67%** |
+
+> 仓库里全部素材合计 9.9MB，但**首屏只加载 350KB 站点文件 + 911KB 视频 + 2.56MB 字体**。
+> 写真图（6.5MB）全部懒加载，不进首屏。
+>
+> **清理前后同口径对比**（同一台机器、同一网络、同一浏览器实测）：
+>
+> | | 清理前 | 清理后 | 差异 |
+> | --- | --- | --- | --- |
+> | Fonts CSS（未压缩） | 821KB | 636KB | **−180.7KB（−22.5%）** |
+> | Fonts CSS（gzip 传输） | 202KB | 163KB | **−37.7KB（−19.1%）** |
+> | `@font-face` 规则数 | 1,004 条 | 703 条 | −301 条 |
+> | 实际下载的 woff2 | 41 个 / 2,394KB | 41 个 / 2,394KB | **0 变化** |
+> | 首屏合计 | 3.77MB | 3.73MB | −39KB |
+>
+> woff2 一个字节都没少 —— 因为删掉的两族**本来就没下载过**（网络日志实测下载次数为 0），
+> 省下的只是 CSS 里 301 条永远不会命中的 `@font-face` 声明。
+
 ### 未被引用的素材（保留在盘上，待确认后再删）
 
 | 文件 | 体积 | 状态 |
@@ -251,6 +299,8 @@ python3 tools/make_shot.py
 | `v12-job-focus` | 求职导向第三轮：目录简化 / 数据下沉到条目 / 演出页重排 / 分栏修正 |
 | `v13-layout-cleanup` | 求职导向第四轮：章节小字进 chrome / CHANNEL 01 改版 / EVENT 左对齐 / 悬停预览与死代码下线 / 素材压缩 |
 | `v14-content-refresh` | 求职导向第五轮：全站鼠标光点 / ABOUT ME 文案改写 / CONTENTS·Kiyo Ray 去掉 portrait 标签 / CHANNEL 01 换数据 / THE Dreamers 重排 / MY SKILL 去掉语言等级 |
+| `v15-cleanup` | 第五轮收尾：清理死 CSS / SHORT 定稿 3 条 / 补 AGENTS.md 与 README |
+| `v16-audit-cleanup` | 求职导向第六轮：无效依赖审计（Google Fonts 5 族 → 3 族）/ 色板 token 复用 / 首屏体积与移动端复查 |
 
 ### 已知问题（尚未修，待确认）
 
@@ -263,6 +313,20 @@ JS 渲染完成后文档变高，滚动位置却停在旧坐标，于是视口�
 - 候选修法：`js/app.js` 的 `boot()` 末尾，若 `location.hash` 有值，则在 `renderAll()` 之后
   重新滚动一次到对应 `section`（约 3 行），并临时关掉 `scroll-behavior: smooth` 避免二次动画。
 - 影响面：站点入口是 GitHub Pages 根路径（无 hash），只有「把 `#contents` 之类的链接发给 HR」这种用法会踩到。
+
+**首屏 2.4MB 的字体负载还没压（需用户定夺是否动）。**
+Noto Serif KR 在 CSS 里被拆成 124 个 unicode-range 分片（3 个字重共用同一批文件），
+本次实际用到 31 片（1.70MB）；Noto Serif SC 是 101 片里用到 9 片（642KB）。
+可行的三条路都会动到排版或字体来源，因此**未擅自实施**：
+
+1. **自托管 + 子集化**：把用到的字形子集化成本地 woff2，预计 2.4MB → 200KB 级；
+   但要自己维护字体文件、失去 Google 的自动更新。
+2. **中文站把 Noto Serif SC 提到 Noto Serif KR 前面**：中文正文直接命中 SC，
+   不再下载 KR 的 CJK 分片，**但中文衬线的字形会变**（KR 与 SC 是两套字）。
+3. **用 `text=` 参数按页面裁剪**：Google 支持按文本子集化，但内容一改就要重新生成 URL。
+
+另外 `cover.mp4`（911KB）是站内最大的单个文件，可转成更短/更小码率，
+但会改变封面观感，属于视觉变更，同样等你决定。
 
 ---
 
