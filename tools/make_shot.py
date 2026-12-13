@@ -65,7 +65,7 @@ window.addEventListener("load", function () {{
 </html>
 """
 
-LANGS = {"ko": "index.ko.html", "zh": "index.html"}
+LANGS = {"ko": "index.html", "zh": "index.zh.html"}
 
 
 def build(lang):

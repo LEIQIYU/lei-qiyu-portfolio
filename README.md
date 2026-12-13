@@ -3,8 +3,8 @@
 求职导向的个人作品集（目标岗位：**公演企划 / SNS 运营**）。
 内容创作者 · 剪辑 · 摄影师，首尔常驻，中韩英三语。
 
-- 中文站：`index.html`
-- 韩文站：`index.ko.html`
+- 韩文站（默认入口）：`index.html`
+- 中文站：`index.zh.html`
 - 无构建步骤：纯 HTML + CSS + 原生 JavaScript，`file://` 双击也能直接打开
 - **开工前先读 [`AGENTS.md`](./AGENTS.md)**：本项目的长期协作规则（改哪些、怎么改、改完怎么验）
 
@@ -14,8 +14,8 @@
 
 ```
 portfolio/
-├── index.html            # 中文站页面壳（结构，内容由 JS 注入）
-├── index.ko.html         # 韩文站页面壳（结构与中文站完全一致，只差语言与内容文件）
+├── index.html            # 韩文站页面壳（默认入口，内容由 JS 注入）
+├── index.zh.html         # 中文站页面壳（结构与韩文站完全一致，只差语言与内容文件）
 │
 ├── AGENTS.md             # 本项目的长期协作规则（每轮开工前先读）
 │
@@ -80,7 +80,7 @@ portfolio/
 
 章节名（`CONTENTS` / `CHANNEL 01` / …）显示在窗口标题栏右侧、与 `NEXT` 按钮同一排：
 
-- **壳**（`index.html` / `index.ko.html`）只声明占位：`<span class="window-eyebrow" data-eyebrow="channel1"></span>`；
+- **壳**（`index.html` / `index.zh.html`）只声明占位：`<span class="window-eyebrow" data-eyebrow="channel1"></span>`；
 - **内容层**提供文案：`channel1.eyebrow = "CHANNEL 01"`；
 - **组件层**做映射：`C.eyebrow(sectionId)` 返回该 section 的小字；
 - **行为层**（`js/app.js` → `renderEyebrows()`）只负责把文案写进占位。
@@ -100,7 +100,7 @@ portfolio/
 | `eventOrder` | EVENT 页卡片顺序 |
 | `focus` | 该版本要重点展示的项目（卡片底色更实） |
 
-切换方式：`index.html?role=planning` / `index.html?role=sns`（默认 `roles.default`），
+切换方式：`index.html?role=planning` / `index.html?role=sns`（默认 `roles.default`；中文站同参数，写成 `index.zh.html?role=planning`），
 页内点击按钮即可切换，**不刷新页面**；切换后 CONTENTS / EVENT 卡片顺序同步更新。
 
 ### 内容块类型（`sections[].items[]` / `channel1.columns[].blocks[]`）
@@ -196,8 +196,8 @@ CSS 里保留完整回退栈，但**只从 Google Fonts 请求真正用到的族
 ```bash
 cd portfolio
 python3 -m http.server 8765
-# 中文站 http://127.0.0.1:8765/
-# 韩文站 http://127.0.0.1:8765/index.ko.html
+# 韩文站 http://127.0.0.1:8765/
+# 中文站 http://127.0.0.1:8765/index.zh.html
 ```
 
 内容文件用 `.js` 而不是 `.json`，就是为了让 `file://` 双击打开也能直接用（避免 fetch 的跨域限制）。
@@ -280,6 +280,8 @@ python3 tools/make_shot.py
 ## 七、发布
 
 - **GitHub Pages**（主）：`https://leiqiyu.github.io/lei-qiyu-portfolio/` — Pages source：`main` / `/`
+  - 根路径 `/` = **韩文站**（默认入口）
+  - `/index.zh.html` = 中文站
 - 仓库：<https://github.com/LEIQIYU/lei-qiyu-portfolio>
 - 备选：Vercel
 
@@ -301,6 +303,8 @@ python3 tools/make_shot.py
 | `v14-content-refresh` | 求职导向第五轮：全站鼠标光点 / ABOUT ME 文案改写 / CONTENTS·Kiyo Ray 去掉 portrait 标签 / CHANNEL 01 换数据 / THE Dreamers 重排 / MY SKILL 去掉语言等级 |
 | `v15-cleanup` | 第五轮收尾：清理死 CSS / SHORT 定稿 3 条 / 补 AGENTS.md 与 README |
 | `v16-audit-cleanup` | 求职导向第六轮：无效依赖审计（Google Fonts 5 族 → 3 族）/ 色板 token 复用 / 首屏体积与移动端复查 |
+| `v17-github-link` | 第七轮：CONTACT ME 增加 GitHub 仓库链接（双站同步）→ 同轮末已按用户要求撤回，见 `v18` |
+| `v18-korean-default` | 第八轮：韩文站改为默认入口（`index.html`）/ 中文站移至 `index.zh.html` / CONTACT ME 撤回 GITHUB 行 |
 
 ### 已知问题（尚未修，待确认）
 

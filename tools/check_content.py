@@ -321,13 +321,13 @@ def main():
     if "content.zh.js" in loaded and "content.ko.js" in loaded:
         zh = loaded["content.zh.js"]["meta"].get("langSwitch", {})
         ko = loaded["content.ko.js"]["meta"].get("langSwitch", {})
-        if zh.get("href") != "index.ko.html":
-            print("✗ 中文版语言开关指向 %r，应为 index.ko.html" % zh.get("href"))
+        if zh.get("href") != "index.html":
+            print("✗ 中文版语言开关指向 %r，应为 index.html" % zh.get("href"))
             errors += 1
-        if ko.get("href") != "index.html":
-            print("✗ 韩文版语言开关指向 %r，应为 index.html" % ko.get("href"))
+        if ko.get("href") != "index.zh.html":
+            print("✗ 韩文版语言开关指向 %r，应为 index.zh.html" % ko.get("href"))
             errors += 1
-        if zh.get("href") == "index.ko.html" and ko.get("href") == "index.html":
+        if zh.get("href") == "index.html" and ko.get("href") == "index.zh.html":
             print("✓ 语言开关互指正确")
 
     print()

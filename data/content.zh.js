@@ -21,7 +21,7 @@ window.SITE = {
     title: "LEI QIYU · 作品集",
     description:
       "LEI QIYU — 内容创作者 · 剪辑 · 摄影师。视频策划与制作、SNS 平台运营、演出与活动企划。首尔常驻，中韩英三语。",
-    langSwitch: { href: "index.ko.html", label: "한국어", aria: "切换到韩文版" }
+    langSwitch: { href: "index.html", label: "한국어", aria: "切换到韩文版" }
   },
 
   /* =======================================================
@@ -536,8 +536,7 @@ window.SITE = {
     title: "CONTACT ME",
     items: [
       { key: "Email", value: "lkiyoo04567@gmail.com", href: "mailto:lkiyoo04567@gmail.com", copy: true },
-      { key: "Phone", value: "+82 010-4683-0901", href: "tel:+8201046830901" },
-      { key: "GitHub", value: "github.com/LEIQIYU/lei-qiyu-portfolio", href: "https://github.com/LEIQIYU/lei-qiyu-portfolio" }
+      { key: "Phone", value: "+82 010-4683-0901", href: "tel:+8201046830901" }
     ]
   }
 };

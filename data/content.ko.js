@@ -21,7 +21,7 @@ window.SITE = {
     title: "LEI QIYU · 포트폴리오",
     description:
       "LEI QIYU — 콘텐츠 크리에이터 · 편집 · 포토그래퍼. 영상 기획과 제작, SNS 플랫폼 운영, 공연 및 행사 기획. 서울 거주, 한국어·영어·중국어 3개 국어 가능.",
-    langSwitch: { href: "index.html", label: "中文", aria: "切换到中文版" }
+    langSwitch: { href: "index.zh.html", label: "中文", aria: "切换到中文版" }
   },
 
   /* =======================================================
@@ -530,8 +530,7 @@ window.SITE = {
     title: "CONTACT ME",
     items: [
       { key: "Email", value: "lkiyoo04567@gmail.com", href: "mailto:lkiyoo04567@gmail.com", copy: true },
-      { key: "Phone", value: "+82 010-4683-0901", href: "tel:+8201046830901" },
-      { key: "GitHub", value: "github.com/LEIQIYU/lei-qiyu-portfolio", href: "https://github.com/LEIQIYU/lei-qiyu-portfolio" }
+      { key: "Phone", value: "+82 010-4683-0901", href: "tel:+8201046830901" }
     ]
   }
 };
