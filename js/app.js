@@ -552,11 +552,37 @@
   }
 
   /* =======================================================
+     带 hash 直开时的落点修正
+     ------------------------------------------------------------
+     浏览器在内容注入之前就把滚动位置定在 #target 的旧坐标，
+     JS 渲染完成后文档变高，视口就会停在错误的分区。
+     这里在渲染完成后按 hash 重新定位一次。
+     ======================================================= */
+  function scrollToHash() {
+    var raw = win.location.hash || "";
+    if (raw.length < 2) return;
+    var id = raw.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) { /* 非编码就直接用原值 */ }
+    var el = doc.getElementById(id);
+    if (!el) return;
+    var root = doc.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto"; /* 关掉平滑滚动，避免二次动画 */
+    try {
+      el.scrollIntoView();
+    } catch (e) {
+      win.scrollTo(0, el.offsetTop - 24); /* 老内核兜底，对应 scroll-margin-top */
+    }
+    root.style.scrollBehavior = prev;
+  }
+
+  /* =======================================================
      启动
      ======================================================= */
   function boot() {
     renderAll();
     renderEyebrows();
+    scrollToHash(); /* 内容已注入，按 hash 重新定位 */
     initLightbox();
     initCoverVideo();
     initParticles();

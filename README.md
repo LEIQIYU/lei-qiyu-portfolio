@@ -16,6 +16,7 @@
 portfolio/
 ├── index.html            # 韩文站页面壳（默认入口，内容由 JS 注入）
 ├── index.zh.html         # 中文站页面壳（结构与韩文站完全一致，只差语言与内容文件）
+├── index.ko.html         # 旧韩文站直链的跳转页（meta refresh → ./），避免旧链接 404
 │
 ├── AGENTS.md             # 本项目的长期协作规则（每轮开工前先读）
 │
@@ -282,6 +283,7 @@ python3 tools/make_shot.py
 - **GitHub Pages**（主）：`https://leiqiyu.github.io/lei-qiyu-portfolio/` — Pages source：`main` / `/`
   - 根路径 `/` = **韩文站**（默认入口）
   - `/index.zh.html` = 中文站
+  - `/index.ko.html` = 旧韩文站直链 → 自动跳回根路径
 - 仓库：<https://github.com/LEIQIYU/lei-qiyu-portfolio>
 - 备选：Vercel
 
@@ -305,18 +307,20 @@ python3 tools/make_shot.py
 | `v16-audit-cleanup` | 求职导向第六轮：无效依赖审计（Google Fonts 5 族 → 3 族）/ 色板 token 复用 / 首屏体积与移动端复查 |
 | `v17-github-link` | 第七轮：CONTACT ME 增加 GitHub 仓库链接（双站同步）→ 同轮末已按用户要求撤回，见 `v18` |
 | `v18-korean-default` | 第八轮：韩文站改为默认入口（`index.html`）/ 中文站移至 `index.zh.html` / CONTACT ME 撤回 GITHUB 行 |
+| `v19-hash-landing` | 第九轮：修「带 hash 直开落错分区」缺陷 / 补 `index.ko.html` 旧链接跳转页 |
 
 ### 已知问题（尚未修，待确认）
 
-**直接用带 hash 的地址打开页面会落到错误的分区。**
-例如打开 `index.html#photo`，浏览器会在各分区内容尚未由 JS 渲染时就把滚动位置定在 `#photo`，
-JS 渲染完成后文档变高，滚动位置却停在旧坐标，于是视口停在 **CONCERT** 分区。
-站内点击（封面文件夹 → 分区）走的是同文档锚点，定位正常，不受影响。
+**已修复：带 hash 的地址落点问题（`v19-hash-landing`）。**
+原先直接打开 `index.html#photo`，浏览器会在各分区内容尚未由 JS 渲染时就把滚动位置定在 `#photo`，
+JS 渲染完成后文档变高，滚动位置却停在旧坐标，于是视口停在错误的分区。
+修法：`js/app.js` 新增 `scrollToHash()`，在 `boot()` 里 `renderAll()` 之后按 `location.hash`
+重新定位一次对应 `section`，并临时关掉 `scroll-behavior: smooth` 避免二次动画。
 
-- 已确认 **v13（第四轮存档）同样如此** → 属既有缺陷，非某一轮引入的回归。
-- 候选修法：`js/app.js` 的 `boot()` 末尾，若 `location.hash` 有值，则在 `renderAll()` 之后
-  重新滚动一次到对应 `section`（约 3 行），并临时关掉 `scroll-behavior: smooth` 避免二次动画。
-- 影响面：站点入口是 GitHub Pages 根路径（无 hash），只有「把 `#contents` 之类的链接发给 HR」这种用法会踩到。
+- 实测（1128×804 视口，iframe 探针读视口中线所在分区）：
+  修复前 `/#photo`→cover、`/#concert`→cover、`/#contact`→about；
+  修复后 `/#photo`→photo、`/#concert`→concert、`/#contact`→contact，中韩双站一致。
+- 站内点击（封面文件夹 → 分区）走的是同文档锚点，本来就正常，修复后未受影响（已回归验证）。
 
 **首屏 2.4MB 的字体负载还没压（需用户定夺是否动）。**
 Noto Serif KR 在 CSS 里被拆成 124 个 unicode-range 分片（3 个字重共用同一批文件），
@@ -330,7 +334,7 @@ Noto Serif KR 在 CSS 里被拆成 124 个 unicode-range 分片（3 个字重共
 3. **用 `text=` 参数按页面裁剪**：Google 支持按文本子集化，但内容一改就要重新生成 URL。
 
 另外 `cover.mp4`（911KB）是站内最大的单个文件，可转成更短/更小码率，
-但会改变封面观感，属于视觉变更，同样等你决定。
+但会改变封面观感，属于视觉变更 —— **已决定不压缩，保持现状**。
 
 ---
 
