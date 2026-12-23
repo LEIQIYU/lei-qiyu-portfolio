@@ -91,6 +91,9 @@
   gap 必须同时写 `grid-gap`。
 - **回退点**：每轮改动结束打 tag + 存独立 zip，tag 列表见 `README` 的版本回退点表。
 - **未获允许不发布**：推送 GitHub 会触发 Pages 重建，等用户明确说"发布"再做。
+- **发版走账号级 SSH key**：`origin` 的 push URL 已是 `git@github.com:LEIQIYU/lei-qiyu-portfolio.git`，
+  私钥在 `~/.ssh/id_ed25519`（仓库外，勿提交）。两个 classic PAT 已删除，**不要再创建 PAT**，
+  也不必再走"临时 deploy key → 推完即删"。详见 README「七、发布」。
 - **已修**：带 hash 的地址直接打开会落到错误分区 —— `v19-hash-landing` 起由 `js/app.js` 的
   `scrollToHash()` 在 `renderAll()` 之后重新定位，改这块时别把这个调用删掉。
 - **默认入口是韩文站**：`index.html` = 韩文，`index.zh.html` = 中文，

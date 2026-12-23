@@ -289,6 +289,25 @@ python3 tools/make_shot.py
 
 发布前请先本地预览确认。
 
+### 推送方式：账号级 SSH key（不再用 PAT）
+
+本机发版走 SSH。仓库 `origin` 的 **push URL** 已设为 `git@github.com:LEIQIYU/lei-qiyu-portfolio.git`，
+**fetch URL 仍是 HTTPS**（公开仓库免密，不受 SSH 状态影响）。日常发版就一条命令：
+
+```bash
+git push origin main
+```
+
+凭据说明：
+
+- 私钥在 `~/.ssh/id_ed25519`（仓库目录之外，权限 `600`）。**不要提交、不要复制、不要外传。**
+  公钥已加到 GitHub 账号的 SSH keys，标题 `LEIQIYU MacBook (portfolio deploy)`，
+  指纹 `SHA256:crP4xdKI2R9EoIhscBcpcJGchBcrb7/oBfgrJJg8tUo`。
+- 原来的两个 classic PAT（`portfolio-push` / `portfolio-push-v2`）**已全部删除**。
+  classic PAT 的 `repo` 是全仓库读写权限，比 fine-grained 危险得多，而且会到期发提醒邮件。
+- 此前「临时 deploy key → 推完即删」那套流程不再需要；deploy key 只在需要把写权限限制在单仓库时才用。
+- 认证异常时先自查：`ssh -T git@github.com` 应返回 `Hi LEIQIYU! You've successfully authenticated`。
+
 ---
 
 ## 八、版本回退点
@@ -308,6 +327,7 @@ python3 tools/make_shot.py
 | `v17-github-link` | 第七轮：CONTACT ME 增加 GitHub 仓库链接（双站同步）→ 同轮末已按用户要求撤回，见 `v18` |
 | `v18-korean-default` | 第八轮：韩文站改为默认入口（`index.html`）/ 中文站移至 `index.zh.html` / CONTACT ME 撤回 GITHUB 行 |
 | `v19-hash-landing` | 第九轮：修「带 hash 直开落错分区」缺陷 / 补 `index.ko.html` 旧链接跳转页 |
+| `v20-ssh-publish` | 第十轮：删除两个 classic PAT（`portfolio-push` / `portfolio-push-v2`）/ 改用账号级 SSH key 发版 / README 补推送说明 |
 
 ### 已知问题（尚未修，待确认）
 
