@@ -328,6 +328,7 @@ git push origin main
 | `v18-korean-default` | 第八轮：韩文站改为默认入口（`index.html`）/ 中文站移至 `index.zh.html` / CONTACT ME 撤回 GITHUB 行 |
 | `v19-hash-landing` | 第九轮：修「带 hash 直开落错分区」缺陷 / 补 `index.ko.html` 旧链接跳转页 |
 | `v20-ssh-publish` | 第十轮：删除两个 classic PAT（`portfolio-push` / `portfolio-push-v2`）/ 改用账号级 SSH key 发版 / README 补推送说明 |
+| `v21-cn-phone` | 第十一轮：CONTACT ME 在 PHONE 之后增加 `+86 17392282383`（中韩双站同步） |
 
 ### 已知问题（尚未修，待确认）
 
