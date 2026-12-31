@@ -172,78 +172,6 @@
 .cat-3 { background: #7cadf0; }
 
 /* =========================================================
-   HUB CARD (CONTENTS / EVENT 索引页)
-   ========================================================= */
-.hub-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-gap: 24px;
-  gap: 24px;
-}
-
-.hub-card {
-  position: relative;
-  display: block;
-  padding: 34px 30px 32px;
-  border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-}
-
-.hub-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border-radius: 16px;
-  background: var(--hub-tint, transparent);
-  opacity: 0.13;
-  pointer-events: none;
-}
-
-/* 岗位版本里的「展示重点」：强调色更实 */
-.hub-card.is-focus::before { opacity: 0.32; }
-
-.hub-card:hover,
-.hub-card:focus-visible {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.13);
-}
-
-.hub-card-num {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--ink-mute);
-  margin-bottom: 8px;
-}
-
-.hub-card-name {
-  display: block;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 8px;
-}
-
-.hub-card-desc {
-  display: block;
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-}
-
-.hub-card-desc-line { display: block; }
-
-.hub-card-green { --hub-tint: #34d35a; }
-.hub-card-blue { --hub-tint: var(--accent-4); }
-.hub-card-orange { --hub-tint: var(--accent-2); }
-.hub-card-red { --hub-tint: #ff5b5b; }
-.hub-card-purple { --hub-tint: var(--accent-5); }
-
-/* =========================================================
    MEDIA CARD (视频封面 → 点击加载)
    ========================================================= */
 .media-card {
@@ -396,41 +324,6 @@
 }
 
 .pill-arrow { font-size: 14px; margin-left: 10px; }
-
-/* 药丸链接（linktr.ee） */
-.bio-link { margin-top: 20px; }
-
-.bio-link-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  margin-bottom: 8px;
-}
-
-.bio-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  font-size: 13px;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bio-pill:hover {
-  border-color: rgba(0, 0, 0, 0.28);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.bio-pill-host { color: var(--ink-mute); }
-.bio-pill-sep { margin: 0 6px; color: var(--line); }
-.bio-pill-handle { font-weight: 600; }
-.bio-pill-arrow { margin-left: 8px; color: var(--ink-mute); }
 
 /* =========================================================
    CHIPS / TAGS
@@ -667,10 +560,6 @@
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-@media (max-width: 900px) {
-  .hub-grid { grid-template-columns: 1fr; }
-}
-
 @media (max-width: 700px) {
   .catalog { grid-template-columns: 1fr; }
   .catalog-folder { min-height: 150px; }

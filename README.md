@@ -52,8 +52,11 @@ portfolio/
 
 ### 页面顺序（两站一致）
 
-`封面` → `ABOUT ME` → `Catalog` → `CONTENTS` → `CHANNEL 01` → `CHANNEL 02` →
-`EVENT` → `CONCERT` → `PHOTO` → `MY SKILL` → `CONTACT ME`
+`封面` → `ABOUT ME` → `Catalog` → `THE Dreamers` → `嗨皮海恩` → `PHOTO` → `MY SKILL` → `CONTACT ME`
+
+> 第十四轮起下线了 `CONTENTS` / `CHANNEL 01` / `EVENT` 三个中转页：
+> 目录页（Catalog）直接收纳 `THE Dreamers` / `嗨皮海恩` / `PHOTO` 三个作品入口，
+> 封面上的四个文件夹与 CONTACT 页脚图标同步改成 `ABOUT ME` / `THE Dreamers` / `嗨皮海恩` / `PHOTO`。
 
 ---
 
@@ -63,7 +66,7 @@ portfolio/
 
 1. 把素材放进 `assets/img/project/`（或对应目录）；
 2. 在 `data/content.zh.js` 的 `projects[]` 里加一条（韩文版 `content.ko.js` 同步加一条）；
-3. 在 `contents.projects` / `event.projects` 里登记它的 `id`；
+3. 在 `nav[]` 里登记它的 `id` / 标签 / 跳转地址（目录页与封面文件夹自动出现该入口）；
 4. 完事。页面、样式、交互全部自动生效。
 
 `projects[]` 一条数据的字段：
@@ -75,14 +78,15 @@ portfolio/
 | `tags` | 顶部标签 |
 | `meta[]` | 期间 / 负责 / 场地等键值表（`key` / `value` / `note`，`href` 可选，会渲染成外链） |
 | `duties.{title,items}` | 职责说明；`items` 可以是纯字符串，也可以是 `{key, value}` 键值对。渲染为「小标题 + 单栏正文」 |
+| `columns[]` | 视频分组：`{key, label, blocks[]}`，渲染成「LONG / SHORT」分组卡（整行一个分组，卡片横排） |
 | `sections[]` | 正文：`split`（左右分栏）或 `grid`（2–3 栏） |
 
 ### 页面小字（eyebrow）走「壳声明 + 内容填充」
 
-章节名（`CONTENTS` / `CHANNEL 01` / …）显示在窗口标题栏右侧、与 `NEXT` 按钮同一排：
+章节名（`THE Dreamers` / `嗨皮海恩` / …）显示在窗口标题栏右侧、与 `NEXT` 按钮同一排：
 
-- **壳**（`index.html` / `index.zh.html`）只声明占位：`<span class="window-eyebrow" data-eyebrow="channel1"></span>`；
-- **内容层**提供文案：`channel1.eyebrow = "CHANNEL 01"`；
+- **壳**（`index.html` / `index.zh.html`）只声明占位：`<span class="window-eyebrow" data-eyebrow="concert"></span>`；
+- **内容层**提供文案：`projects[]` 里对应条目的 `eyebrow = "EVENT / CONCERT"`；
 - **组件层**做映射：`C.eyebrow(sectionId)` 返回该 section 的小字；
 - **行为层**（`js/app.js` → `renderEyebrows()`）只负责把文案写进占位。
 
@@ -97,43 +101,43 @@ portfolio/
 | --- | --- |
 | `label` | 按钮上的版本名 |
 | `navOrder` | 封面文件夹与目录页的排列顺序 |
-| `contentsOrder` | CONTENTS 页卡片顺序 |
-| `eventOrder` | EVENT 页卡片顺序 |
 | `focus` | 该版本要重点展示的项目（卡片底色更实） |
 
 切换方式：`index.html?role=planning` / `index.html?role=sns`（默认 `roles.default`；中文站同参数，写成 `index.zh.html?role=planning`），
-页内点击按钮即可切换，**不刷新页面**；切换后 CONTENTS / EVENT 卡片顺序同步更新。
+页内点击按钮即可切换，**不刷新页面**；切换后封面文件夹与目录页顺序同步更新。
 
-### 内容块类型（`sections[].items[]` / `channel1.columns[].blocks[]`）
+### 内容块类型（`sections[].items[]` / `columns[].blocks[]`）
 
-`image` · `figure` · `heading` · `link` · `list` · `tags` · `media` · `embed` · `cast` · `note` · `stack`
+`image` · `figure` · `media` · `embed` · `cast` · `note` · `stack`
 
-- `list` 支持 `tone: "platform"`，条目形如 `{name, stats[]}` → 渲染成六平台数据表；
 - `media` 支持：
   - `stats[]`（`{label, value}`）→ 在缩略图下方罗列播放量 / 点赞 / 视频时长等数据；
   - `ratio`（`portrait` / `landscape`）→ 单条覆盖该栏的默认画幅；
+  - `embed`（YouTube 视频 ID）→ 点击封面在页内插入播放器（窄屏不内嵌，直接走外链）；
 - `cast` 不写 `items` 时只出标题 + 图片，不输出空的名单列表；
 - `figure` / `image` 带 `href` 时图片本身变成外链；
-- `hub` 卡的 `desc` 可传字符串或**字符串数组**（数组渲染成多行 `.hub-card-desc-line`）；
 - 新增类型只需在 `js/components.js` 里加一个 `blockXxx()`，再在数据里用 `type` 指定。
 
 > ⚠️ `split` / `grid` 是 CSS grid：**一个内容块必须整体占据一个格子**。
 > 组件层已经给每栏、每格套了 `.split-col` / `.grid-col` 容器，
 > 新增块类型时不要再往 `split` / `grid` 里直接塞多个根元素，否则会被拆散到不同格子。
 
-### CHANNEL 01 的版面结构
+### 项目页的视频分组（`projects[].columns[]`）
 
-`channel1.columns[]` 固定三块：`platform` / `short` / `long`，渲染成**两行**：
+`columns[]` 渲染成**整行一个分组**（`.media-cols`），分组标题沿用站点既有的文件夹页签样式
+（`LONG` 蓝、`SHORT` 橙），卡片横向排列、不内部滚动：
 
-- **PLATFORM 横跨整行**（宽版式）：内部「标题 + linktr.ee 药丸」同行，下方是六平台数据表；
-- **SHORT 与 LONG 并列**，各占一半、等宽等高（内部超长可滚动），LONG 用 YouTube 原生 16:9 封面，SHORT 用抖音原生竖版。
+- **LONG**：横版封面（YouTube 原生 16:9），一行 2 张；
+- **SHORT**：竖版封面（YouTube Shorts 竖版图），一行 3 张。
 
-每条视频的数据统一写在对应 `media.stats[]` 里 —— 没有独立的「代表作后台数据」板块。
+每条视频的数据写在对应 `media.stats[]` 里 —— 没有独立的「代表作后台数据」板块。
 
-**当前数据（第五轮）**：SHORT 3 条（`dy-1` 圣水篇 / `dy-2` Loft 测评 / `dy-3` 演唱会策划 vlog，
-抖音与小红书链接，不可 iframe 内嵌 → 整卡即外链）；LONG 5 条，其中 `yt-1`~`yt-4` 为 YouTube
-（有 `embed` 字段，点击封面才插入 iframe），`yt-5`（OLIVE YOUNG haul）为抖音创作者后台链接，
-同样不可内嵌 → 整卡即外链、无「打开原链接」副按钮。
+**当前数据（第十四轮）**：THE Dreamers 的 YouTube 频道共 5 条 —— LONG 2 条（首演 Behind The Scenes）、
+SHORT 3 条。数据取自 YouTube 公开页面的结构化数据（播放数 / 点赞数 / 时长），
+封面图由 `i.ytimg.com` 的 `maxresdefault`（横版）与 `oar2`（竖版）下载后压缩入 `assets/img/concert/`。
+
+> ⚠️ `studio.youtube.com/video/<id>/edit` 是**后台编辑地址**（需登录），对外只放
+> `youtube.com/watch?v=<id>` 公开观看地址；两者的 `<id>` 一致，后台地址只用于自己回查数据。
 
 ---
 
@@ -219,7 +223,7 @@ python3 tools/check_content.py
 
 ```bash
 python3 tools/make_shot.py
-# 然后对 http://127.0.0.1:8765/_shot.zh.html#channel1 截图
+# 然后对 http://127.0.0.1:8765/_shot.zh.html#concert 截图
 ```
 
 生成物已在 `.gitignore` 里，用完删掉即可。
@@ -329,6 +333,7 @@ git push origin main
 | `v19-hash-landing` | 第九轮：修「带 hash 直开落错分区」缺陷 / 补 `index.ko.html` 旧链接跳转页 |
 | `v20-ssh-publish` | 第十轮：删除两个 classic PAT（`portfolio-push` / `portfolio-push-v2`）/ 改用账号级 SSH key 发版 / README 补推送说明 |
 | `v21-cn-phone` | 第十一轮：CONTACT ME 在 PHONE 之后增加 `+86 17392282383`（中韩双站同步） |
+| `v22-restructure` | 第十四轮：下线 `CONTENTS` / `CHANNEL 01` / `EVENT` 三个中转页 → 目录页直接收纳 01 THE Dreamers / 02 嗨皮海恩 / 03 PHOTO；THE Dreamers 提到嗨皮海恩之前；THE Dreamers 页新增 YouTube 视频分组（LONG × 2 / SHORT × 3，真实播放与点赞数据）；死代码与死 CSS 一并清理 |
 
 ### 已知问题（尚未修，待确认）
 

@@ -56,75 +56,6 @@
     return blockImage(b);
   }
 
-  /* 区块小标题（标题 + 说明），用于栏内分区 */
-  function blockHeading(b) {
-    return (
-      '<div class="block-heading">' +
-      '<h2 class="block-heading-title">' + esc(b.title || "") + "</h2>" +
-      (b.sub ? '<p class="block-heading-sub">' + esc(b.sub) + "</p>" : "") +
-      "</div>"
-    );
-  }
-
-  /* 链接药丸（linktr.ee 等） */
-  function blockLink(b) {
-    return (
-      '<div class="bio-link">' +
-      (b.label ? '<span class="bio-link-label">' + esc(b.label) + "</span>" : "") +
-      '<a class="bio-pill" href="' + esc(b.href) + '" target="_blank" rel="noopener">' +
-      '<span class="bio-pill-host">' + esc(b.host || "") + "</span>" +
-      '<span class="bio-pill-sep">/</span>' +
-      '<span class="bio-pill-handle">' + esc(b.handle || "") + "</span>" +
-      '<span class="bio-pill-arrow" aria-hidden="true">↗</span>' +
-      "</a></div>"
-    );
-  }
-
-  /* 平台数据表：两列 —— 平台名 / 数据（粉丝数、点赞数等） */
-  function platformTable(b) {
-    var html = '<ul class="platform-list">';
-    (b.items || []).forEach(function (it) {
-      var stats = (it.stats || []).map(function (s) {
-        return '<span class="p-stat">' + esc(s) + "</span>";
-      }).join("");
-      html +=
-        "<li>" +
-        '<span class="p-name">' + esc(it.name || "") + "</span>" +
-        '<span class="p-stats">' + stats + "</span>" +
-        "</li>";
-    });
-    html += "</ul>";
-    return html;
-  }
-
-  /* 票务渠道列表：{ label, value } */
-  function ticketList(b) {
-    var html = "";
-    if (b.title) html += '<h2 class="block-title">' + esc(b.title) + "</h2>";
-    html += '<ul class="ticket-list">';
-    (b.items || []).forEach(function (it) {
-      html +=
-        "<li>" +
-        '<span class="ticket-region">' + esc(it.label || "") + "</span>" +
-        '<span class="ticket-value">' + esc(it.value || "") + "</span>" +
-        "</li>";
-    });
-    html += "</ul>";
-    return html;
-  }
-
-  /* 键值列表（平台数据 / 票务渠道） */
-  function blockList(b) {
-    return b.tone === "platform" ? platformTable(b) : ticketList(b);
-  }
-
-  /* 标签 */
-  function blockTags(b) {
-    return '<ul class="chips panel-tags">' + (b.items || []).map(function (t) {
-      return "<li>" + esc(t) + "</li>";
-    }).join("") + "</ul>";
-  }
-
   /* 媒体卡：默认展示封面，点击后加载播放（embed 存在时），否则外链
      —— 窄屏不内嵌，直接走 href；并始终保留一个"独立打开"入口
      stats：作品数据（播放量 / 点赞 / 评论 …），只罗列数字 */
@@ -213,10 +144,6 @@
   var BLOCKS = {
     image: blockImage,
     figure: blockFigure,
-    heading: blockHeading,
-    link: blockLink,
-    list: blockList,
-    tags: blockTags,
     media: blockMedia,
     embed: blockEmbed,
     cast: blockCast,
@@ -243,7 +170,7 @@
     return (order || []).map(function (id) {
       var n = byId[id];
       if (!n) return "";
-      var tone = { about: "red", contents: "orange", event: "green", photo: "blue" }[id] || "blue";
+      var tone = { about: "red", concert: "orange", channel2: "green", photo: "blue" }[id] || "blue";
       return (
         '<a href="' + esc(n.href) + '" class="folder folder-' + id + '" data-target="' + esc(n.id) + '" aria-label="' + esc(n.label) + '">' +
         '<span class="folder-icon folder-icon-' + tone + '"></span>' +
@@ -305,43 +232,9 @@
     );
   }
 
-  /* ---- CONTENTS / EVENT 索引页 ---- */
-  function hub(page, tone, order, focus) {
-    var byId = page.projects || {};
-    var ids = (order || []).filter(function (id) { return byId[id]; });
-    Object.keys(byId).forEach(function (id) {
-      if (ids.indexOf(id) < 0) ids.push(id);
-    });
-
-    var cards = ids.map(function (id) {
-      var c = byId[id];
-      var isFocus = focus && focus.indexOf(id) > -1;
-      /* desc 可以是字符串，也可以是字符串数组（每行一条） */
-      var descLines = Array.isArray(c.desc) ? c.desc : (c.desc ? [c.desc] : []);
-      var desc = descLines.length
-        ? '<span class="hub-card-desc">' + descLines.map(function (l) {
-            return '<span class="hub-card-desc-line">' + esc(l) + "</span>";
-          }).join("") + "</span>"
-        : "";
-      return (
-        '<a class="hub-card hub-card-' + esc(c.tone || tone || "blue") + (isFocus ? " is-focus" : "") + '" href="' + esc(c.href) + '">' +
-        '<span class="hub-card-num">' + esc(c.num) + "</span>" +
-        '<span class="hub-card-name">' + esc(c.name) + "</span>" +
-        desc +
-        "</a>"
-      );
-    }).join("");
-
-    return (
-      '<h1 class="page-title">' + esc(page.title) + "</h1>" +
-      '<p class="hub-lead">' + esc(page.lead || "") + "</p>" +
-      '<div class="hub-grid">' + cards + "</div>"
-    );
-  }
-
-  /* ---- CHANNEL 01：三栏文件夹 ---- */
-  function channel1(c) {
-    var cols = (c.columns || []).map(function (col) {
+  /* ---- 媒体分组（LONG / SHORT）：项目页的 youtube 视频区 ---- */
+  function mediaColumns(cols) {
+    return (cols || []).map(function (col) {
       var blocks = (col.blocks || []).map(function (b) {
         var html;
         if (b.type === "media") {
@@ -370,22 +263,6 @@
         "</section>"
       );
     }).join("");
-
-    var meta = (c.meta || []).map(function (m) {
-      return (
-        "<li>" +
-        '<span class="meta-key">' + esc(m.key) + "</span>" +
-        '<span class="meta-val">' + esc(m.value) + "</span>" +
-        "</li>"
-      );
-    }).join("");
-
-    return (
-      '<h1 class="page-title">' + esc(c.title) + "</h1>" +
-      '<p class="section-lead">' + esc(c.lead || "") + "</p>" +
-      (meta ? '<ul class="meta-list ch01-meta">' + meta + "</ul>" : "") +
-      '<div class="ch01-grid">' + cols + "</div>"
-    );
   }
 
   /* ---- 项目页（concert / channel2 共用） ---- */
@@ -456,6 +333,11 @@
       return "";
     }).join("");
 
+    /* 视频分组（LONG / SHORT）：整行一个分组，卡片横排 */
+    var columns = p.columns
+      ? '<div class="media-cols">' + mediaColumns(p.columns) + "</div>"
+      : "";
+
     return (
       '<div class="project-head">' +
       '<h1 class="page-title project-title" style="margin-bottom:0">' + esc(p.title) +
@@ -468,6 +350,7 @@
       (summary ? '<div class="project-summary">' + summary + "</div>" : "") +
       (meta ? '<ul class="meta-list project-meta">' + meta + "</ul>" : "") +
       duties +
+      columns +
       sections
     );
   }
@@ -533,12 +416,12 @@
     /* 页脚小文件夹从左到右的顺序：由内容层 ui.folderOrder 决定 */
     var navIds = (S.ui && S.ui.folderOrder && S.ui.folderOrder.length)
       ? S.ui.folderOrder
-      : ["about", "contents", "event", "photo"];
+      : ["about", "concert", "channel2", "photo"];
     var folders = navIds.map(function (id) {
       var n = null;
       (S.nav || []).forEach(function (x) { if (x.id === id) n = x; });
       if (!n) return "";
-      var tone = { about: "red", contents: "orange", event: "green", photo: "blue" }[id] || "blue";
+      var tone = { about: "red", concert: "orange", channel2: "green", photo: "blue" }[id] || "blue";
       return (
         '<a href="' + esc(n.href) + '" class="folder folder-mini folder-' + esc(n.id) + '" aria-label="' + esc(n.label) + '">' +
         '<span class="folder-icon folder-icon-' + tone + '"></span>' +
@@ -558,7 +441,7 @@
   function catalog() {
     var byId = {};
     (S.nav || []).forEach(function (n) { byId[n.id] = n; });
-    var tones = { contents: "cat-1", event: "cat-2", photo: "cat-3" };
+    var tones = { concert: "cat-1", channel2: "cat-2", photo: "cat-3" };
 
     /* 目录只收作品类入口（ABOUT ME 不进目录），编号按展示顺序递增 */
     var ids = (S.nav || [])
@@ -602,8 +485,6 @@
     coverFolders: coverFolders,
     roleSwitch: roleSwitch,
     about: about,
-    hub: hub,
-    channel1: channel1,
     project: project,
     photo: photo,
     skill: skill,

@@ -37,7 +37,7 @@ window.SITE = {
     copyFail: "复制失败，请手动选中复制",
     close: "关闭",
     openExternal: "打开原链接",
-    folderOrder: ["about", "contents", "event", "photo"]
+    folderOrder: ["about", "concert", "channel2", "photo"]
   },
 
   /* =======================================================
@@ -48,17 +48,13 @@ window.SITE = {
     versions: {
       planning: {
         label: "公演企划 · SNS 运营",
-        navOrder: ["contents", "event", "photo", "about"],
-        contentsOrder: ["channel1", "channel2"],
-        eventOrder: ["concert"],
-        focus: ["concert", "channel1"]
+        navOrder: ["concert", "channel2", "photo", "about"],
+        focus: ["concert", "channel2"]
       },
       sns: {
         label: "SNS 运营 · 内容制作",
-        navOrder: ["contents", "photo", "about", "event"],
-        contentsOrder: ["channel1", "channel2"],
-        eventOrder: ["concert"],
-        focus: ["channel1"]
+        navOrder: ["photo", "about", "concert", "channel2"],
+        focus: ["concert"]
       }
     }
   },
@@ -68,8 +64,8 @@ window.SITE = {
      ======================================================= */
   nav: [
     { id: "about", label: "ABOUT ME", sub: "自我介绍 · 能力概览", href: "#about" },
-    { id: "contents", label: "CONTENTS", sub: "个人频道 · 中国平台运营", href: "#contents" },
-    { id: "event", label: "EVENT", sub: "演出与活动企划", href: "#event" },
+    { id: "concert", label: "THE Dreamers", sub: "演出企划 · SNS 宣传 · 影像制作", href: "#concert" },
+    { id: "channel2", label: "嗨皮海恩", sub: "中国频道运营 · 内容制作", href: "#channel2" },
     { id: "photo", label: "PHOTO", sub: "写真合集", href: "#photo" }
   ],
 
@@ -111,214 +107,12 @@ window.SITE = {
   /* =======================================================
      CONTENTS（索引页）
      ======================================================= */
-  contents: {
-    title: "CONTENTS",
-    lead: "影像企划·拍摄·剪辑 及 SNS 运营",
-    projects: {
-      channel1: {
-        num: "CHANNEL 01",
-        name: "Kiyo Ray",
-        desc: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR 等内容",
-        href: "#channel1",
-        tone: "green"
-      },
-      channel2: {
-        num: "CHANNEL 02",
-        name: "嗨皮海恩",
-        desc: "嗨皮海恩 · 中国平台运营",
-        href: "#channel2",
-        tone: "blue"
-      }
-    }
-  },
-
   /* =======================================================
      CHANNEL 01（3 栏：PLATFORM / SHORT / LONG）
      ======================================================= */
-  channel1: {
-    eyebrow: "CONTENTS / CHANNEL 01",
-    title: "Kiyo Ray",
-    lead: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR 等内容",
-    meta: [{ key: "负责", value: "SNS 运营 & 内容制作" }],
-    columns: [
-      {
-        key: "platform",
-        label: "PLATFORM",
-        blocks: [
-          {
-            type: "heading",
-            title: "个人频道企划及运营",
-            sub: "总计 33K+ 订阅者，6 个平台。Vlog、Shorts、ASMR 等内容"
-          },
-          {
-            type: "link",
-            label: "more about me",
-            host: "linktr.ee",
-            handle: "raykiyo",
-            href: "https://linktr.ee/raykiyo"
-          },
-          {
-            type: "list",
-            tone: "platform",
-            items: [
-              { name: "YouTube", stats: ["3K+ 订阅者", "500K+ 播放量"] },
-              { name: "小红书", stats: ["16K+ 粉丝", "600K+ 点赞"] },
-              { name: "抖音", stats: ["6K+ 粉丝", "250K+ 点赞"] },
-              { name: "Bilibili", stats: ["3K+ 粉丝", "150K+ 点赞"] },
-              { name: "TikTok", stats: ["3K+ 粉丝", "50K+ 点赞"] },
-              { name: "Instagram", stats: ["1K+ 粉丝"] }
-            ]
-          },
-          {
-            type: "tags",
-            items: ["VLOG", "BEAUTY", "ASMR", "COVER", "DANCE"]
-          }
-        ]
-      },
-      {
-        key: "short",
-        label: "SHORT",
-        blocks: [
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-1.jpg",
-            alt: "首尔必逛之“圣水”超全10min不绕路攻略",
-            title: "首尔必逛之“圣水”超全10min不绕路攻略 #韩国旅游 #首尔旅行 #圣水洞",
-            href: "https://www.douyin.com/user/self?modal_id=7659081146257543802",
-            stats: [
-              { label: "播放量", value: "269K+" },
-              { label: "点赞", value: "13,819" },
-              { label: "分享", value: "6,430" },
-              { label: "评论", value: "394" },
-              { label: "收藏", value: "11,503" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-2.jpg",
-            alt: "韩国生活成本｜月租 4000+ 的 Loft 测评",
-            title: "韩国生活成本｜月租 4000+ 的 Loft 测评",
-            href: "https://www.xiaohongshu.com/explore/68df75e3000000000401094c?xsec_token=YB64o4PZSex_1lgm3zid-BPabMYCTk5iYKQriOVFNLINM=&xsec_source=pc_creatormng",
-            stats: [
-              { label: "播放量", value: "668K+" },
-              { label: "点赞", value: "5,555" },
-              { label: "分享", value: "276" },
-              { label: "评论", value: "179" },
-              { label: "收藏", value: "239" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/dy-3.jpg",
-            alt: "韩娱打工人*男团演唱会策划的一日vlog",
-            title: "韩娱打工人*男团演唱会策划的一日vlog #vlog日常 #韩国生活",
-            href: "https://www.douyin.com/user/self?modal_id=7710477744106497727",
-            stats: [
-              { label: "播放量", value: "68K+" },
-              { label: "点赞", value: "2,970" },
-              { label: "分享", value: "353" },
-              { label: "评论", value: "51" },
-              { label: "收藏", value: "249" }
-            ]
-          }
-        ]
-      },
-      {
-        key: "long",
-        label: "LONG",
-        blocks: [
-          {
-            type: "media",
-            poster: "assets/img/channel/yt-1.jpg",
-            alt: "Living alone in Seoul",
-            title: "Living alone in Seoul｜room tour",
-            href: "https://youtu.be/Qlp0CXD1NWE",
-            embed: "Qlp0CXD1NWE",
-            stats: [
-              { label: "播放量", value: "30,832" },
-              { label: "点赞", value: "1,733" },
-              { label: "视频时长", value: "10:34" },
-              { label: "观看时长", value: "986.5 小时" },
-              { label: "订阅增长", value: "1,271" },
-              { label: "缩略图曝光", value: "594,617" },
-              { label: "缩略图点击率", value: "3.9%" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/yt-2.jpg",
-            alt: "Living Alone Diary",
-            title: "Living Alone Diary｜self-care",
-            href: "https://youtu.be/F6EyYGLiOUA",
-            embed: "F6EyYGLiOUA",
-            stats: [
-              { label: "播放量", value: "2,455" },
-              { label: "点赞", value: "193" },
-              { label: "视频时长", value: "14:16" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/yt-3.jpg",
-            alt: "KoR VLOG",
-            title: "KoR VLOG｜date with me",
-            href: "https://www.youtube.com/watch?v=eMHE3sdVcBU",
-            embed: "eMHE3sdVcBU",
-            stats: [
-              { label: "播放量", value: "1,489" },
-              { label: "点赞", value: "100" },
-              { label: "视频时长", value: "12:13" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/yt-4.jpg",
-            alt: "Vlog back to school",
-            title: "Vlog｜back to school…moving on",
-            href: "https://www.youtube.com/watch?v=3yWtm9xEwsw",
-            embed: "3yWtm9xEwsw",
-            stats: [
-              { label: "播放量", value: "1,415" },
-              { label: "点赞", value: "77" },
-              { label: "视频时长", value: "7:14" }
-            ]
-          },
-          {
-            type: "media",
-            poster: "assets/img/channel/yt-5.jpg",
-            alt: "OLIVE YOUNG shopping haul",
-            title: "OLIVE YOUNG｜shopping haul",
-            href: "https://creator.douyin.com/creator-micro/work-management/work-detail/7708999174800428339?enter_from=content&work_card_context=5d28460a-c8f7-4b28-969f-e63f2fc63e05",
-            stats: [
-              { label: "播放量", value: "87K+" },
-              { label: "点赞", value: "6,464" },
-              { label: "分享", value: "1,841" },
-              { label: "评论", value: "300" },
-              { label: "收藏", value: "1,353" }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-
   /* =======================================================
      EVENT（索引页）
      ======================================================= */
-  event: {
-    title: "EVENT",
-    lead: "演出企划 & 内容营销",
-    projects: {
-      concert: {
-        num: "CONCERT",
-        name: "THE Dreamers",
-        desc: ["K-POP STORY CONCERT", "CAST: AIMERS, DIGNITY"],
-        href: "#concert",
-        tone: "orange"
-      }
-    }
-  },
-
   /* =======================================================
      项目库
      新增项目 = 加一条 + 加素材，页面代码不改
@@ -355,6 +149,85 @@ window.SITE = {
           "摄影摄像：现场定妆照、现场图、花絮拍摄等"
         ]
       },
+      columns: [
+      {
+        key: "long",
+        label: "LONG",
+        blocks: [
+            {
+              type: "media",
+              poster: "assets/img/concert/yt-long-1.jpg",
+              alt: "The Dreamers｜AIMERS 첫 공연 비하인드🌹Behind The Scenes",
+              title: "The Dreamers｜AIMERS 첫 공연 비하인드🌹Behind The Scenes",
+              href: "https://www.youtube.com/watch?v=WPKTP-6WzmE",
+              embed: "WPKTP-6WzmE",
+              stats: [
+                { label: "播放次数", value: "1,198" },
+                { label: "点赞", value: "13" },
+                { label: "视频时长", value: "7:47" }
+              ]
+            },
+            {
+              type: "media",
+              poster: "assets/img/concert/yt-long-2.jpg",
+              alt: "The Dreamers｜DIGNITY 첫 공연 비하인드🌹Behind The Scenes",
+              title: "The Dreamers｜DIGNITY 첫 공연 비하인드🌹Behind The Scenes",
+              href: "https://www.youtube.com/watch?v=ZXNzxy7sPD8",
+              embed: "ZXNzxy7sPD8",
+              stats: [
+                { label: "播放次数", value: "299" },
+                { label: "点赞", value: "14" },
+                { label: "视频时长", value: "7:03" }
+              ]
+            }
+        ]
+      },
+      {
+        key: "short",
+        label: "SHORT",
+        blocks: [
+            {
+              type: "media",
+              poster: "assets/img/concert/yt-short-1.jpg",
+              alt: "YOU’VE BEEN WARNED‼️ [#TheDreamers]",
+              title: "YOU’VE BEEN WARNED‼️ [#TheDreamers]",
+              href: "https://www.youtube.com/watch?v=-NQcV4sDf1Q",
+              embed: "-NQcV4sDf1Q",
+              stats: [
+                { label: "播放次数", value: "20,555" },
+                { label: "点赞", value: "368" },
+                { label: "视频时长", value: "0:16" }
+              ]
+            },
+            {
+              type: "media",
+              poster: "assets/img/concert/yt-short-2.jpg",
+              alt: "💘 [#TheDreamers] '연애의 조건' ♡ #AIMERS #연애의조건",
+              title: "💘 [#TheDreamers] '연애의 조건' ♡ #AIMERS #연애의조건",
+              href: "https://www.youtube.com/watch?v=MzUJkF_8DHI",
+              embed: "MzUJkF_8DHI",
+              stats: [
+                { label: "播放次数", value: "17,133" },
+                { label: "点赞", value: "629" },
+                { label: "视频时长", value: "0:16" }
+              ]
+            },
+            {
+              type: "media",
+              poster: "assets/img/concert/yt-short-3.jpg",
+              alt: "too shy… #TheDreamers #DIGNITY #LUO",
+              title: "too shy… #TheDreamers #DIGNITY #LUO",
+              href: "https://www.youtube.com/watch?v=tdhDnCQjb2U",
+              embed: "tdhDnCQjb2U",
+              stats: [
+                { label: "播放次数", value: "27,340" },
+                { label: "点赞", value: "404" },
+                { label: "视频时长", value: "0:08" }
+              ]
+            }
+        ]
+      }
+      ],
       sections: [
         {
           type: "split",

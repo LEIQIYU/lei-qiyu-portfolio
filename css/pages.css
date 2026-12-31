@@ -137,8 +137,8 @@
 
 /* 封面 4 个入口的位置 —— 与线上 v7 一致（随意散落） */
 .cover-stage .folder-about { top: 72%; right: 15%; }
-.cover-stage .folder-contents { top: 5%; left: 47%; }
-.cover-stage .folder-event { top: 15%; left: 12%; }
+.cover-stage .folder-concert { top: 5%; left: 47%; }
+.cover-stage .folder-channel2 { top: 15%; left: 12%; }
 .cover-stage .folder-photo { top: 15%; right: 20%; }
 
 /* 封面上由粒子充当光标 */
@@ -357,35 +357,6 @@
   .index-footer { margin-top: 40px; }
 }
 
-/* =========================================================
-   4/5. HUB + CHANNEL 01
-   ========================================================= */
-.hub-content { max-width: 1080px; margin: 0 auto; }
-
-.hub-lead {
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--ink-soft);
-  max-width: 720px;
-  margin: -18px 0 44px;
-}
-
-/* ---------- CHANNEL 01：PLATFORM 横宽一栏 + SHORT / LONG 并列 ---------- */
-.channel1-content { max-width: 1240px; margin: 0 auto; }
-
-.ch01-meta { max-width: 640px; margin-bottom: 36px; }
-
-.ch01-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 26px;
-  gap: 26px;
-  align-items: start;
-}
-
-/* PLATFORM 横跨整行（宽版式），SHORT / LONG 各占一半 */
-.folder-panel.is-platform { grid-column: 1 / -1; }
-
 .folder-panel { position: relative; }
 
 .folder-panel-tab {
@@ -414,8 +385,6 @@
 .folder-panel-body::-webkit-scrollbar { width: 8px; }
 .folder-panel-body::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.16); border-radius: 4px; }
 .folder-panel-body::-webkit-scrollbar-track { background: transparent; }
-
-.folder-panel.is-platform .folder-panel-tab { background: #34d35a; }
 .folder-panel.is-short .folder-panel-tab { background: var(--accent-2); }
 .folder-panel.is-long .folder-panel-tab { background: var(--accent-4); }
 
@@ -424,74 +393,25 @@
 
 .folder-panel-body .panel-block:last-child .media-card { margin-bottom: 0; }
 
-/* PLATFORM 宽版式：标题在左、链接药丸在右一行；平台数据表三列铺满 */
-.folder-panel.is-platform .folder-panel-body {
+/* 项目页的媒体分组（LONG / SHORT）：整行一个分组，卡片横排，不内部滚动 */
+.media-cols {
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-gap: 16px 36px;
-  gap: 16px 36px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  grid-gap: 26px;
+  gap: 26px;
+  margin-top: 30px;
+}
+
+.media-cols .folder-panel-body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 20px;
+  gap: 20px;
   max-height: none;
   overflow: visible;
 }
 
-.folder-panel.is-platform .panel-block-heading { grid-column: 1; }
-.folder-panel.is-platform .panel-block-link { grid-column: 2; justify-self: end; }
-.folder-panel.is-platform .panel-block-list,
-.folder-panel.is-platform .panel-block-tags { grid-column: 1 / -1; }
-
-.folder-panel.is-platform .platform-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-gap: 0 40px;
-  gap: 0 40px;
-  margin-top: 2px;
-}
-
-.folder-panel.is-platform .platform-list li { grid-template-columns: 86px 1fr; }
-
-/* 栏内小标题 */
-.block-heading { margin-bottom: 16px; }
-
-.block-heading-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  line-height: 1.35;
-}
-
-.block-heading-sub {
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--ink-mute);
-  margin-top: 6px;
-}
-
-/* 平台数据表：平台名 | 数据 */
-.platform-list { margin-top: 16px; }
-
-.platform-list li {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  grid-gap: 12px;
-  gap: 12px;
-  padding: 11px 0;
-  border-bottom: 1px dashed var(--line);
-  align-items: baseline;
-}
-
-.platform-list .p-name { font-size: 13px; font-weight: 700; }
-
-.platform-list .p-stat {
-  display: block;
-  font-size: 12px;
-  line-height: 1.65;
-  color: var(--ink-mute);
-  font-family: var(--font-serif);
-}
-
-.panel-tags { margin-top: 16px; }
+.media-cols .folder-panel.is-short .folder-panel-body { grid-template-columns: repeat(3, 1fr); }
 
 /* SHORT 栏：标题与数据压紧 */
 .folder-panel.is-short .media-title { font-size: 12.5px; line-height: 1.5; }
@@ -520,21 +440,15 @@
   letter-spacing: -0.01em;
 }
 
-/* 데이터 복기 */
-@media (max-width: 1100px) {
-  .folder-panel.is-platform .platform-list { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 900px) {
   .folder-panel-body { max-height: 520px; }
+  .media-cols .folder-panel.is-short .folder-panel-body { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 700px) {
-  .ch01-grid { grid-template-columns: 1fr; }
-  .folder-panel.is-platform .folder-panel-body { grid-template-columns: 1fr; }
-  .folder-panel.is-platform .panel-block-link { grid-column: 1; justify-self: start; }
-  .folder-panel.is-platform .platform-list { grid-template-columns: 1fr; }
   .folder-panel-tab { font-size: 22px; padding: 10px 18px; }
+  .media-cols .folder-panel-body,
+  .media-cols .folder-panel.is-short .folder-panel-body { grid-template-columns: 1fr; }
 }
 
 /* =========================================================
@@ -647,29 +561,6 @@
   font-size: 14.5px;
   line-height: 1.8;
   color: var(--ink-soft);
-}
-
-.ticket-list li {
-  display: flex;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--line);
-  font-family: var(--font-serif);
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.ticket-region {
-  flex-shrink: 0;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: rgba(0, 0, 0, 0.06);
-  padding: 4px 9px;
-  border-radius: 4px;
-  margin-right: 14px;
 }
 
 .cast-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }

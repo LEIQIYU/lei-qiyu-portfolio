@@ -97,14 +97,6 @@
   }
 
   /* 当前岗位版本下的项目排序 / 展示重点 */
-  function contentsOrder() {
-    return roleCfg().contentsOrder || [];
-  }
-
-  function eventOrder() {
-    return roleCfg().eventOrder || [];
-  }
-
   function focus() {
     return roleCfg().focus || [];
   }
@@ -131,17 +123,10 @@
     setHTML("#aboutContent", C.about(S.about, role, S.roles));
   }
 
-  function renderHubs() {
-    setHTML("#contentsContent", C.hub(S.contents, null, contentsOrder(), focus()));
-    setHTML("#eventContent", C.hub(S.event, "orange", eventOrder(), focus()));
-  }
-
   function renderAll() {
     renderRoleParts();
     renderAbout();
-    renderHubs();
 
-    setHTML("#channel1Content", C.channel1(S.channel1));
     setHTML("#channel2Content", C.project(findProject("channel2")));
     setHTML("#concertContent", C.project(findProject("concert")));
     setHTML("#photoContent", C.photo(S.photo));
